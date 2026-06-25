@@ -1,56 +1,93 @@
 <x-layout.admin title="Retur Barang">
-    <x-ui.tabs :tabs="[
-        ['label' => 'Semua', 'href' => route('admin.returns.index') . '?status=', 'active' => !request('status')],
-        ['label' => 'Pending', 'href' => route('admin.returns.index') . '?status=pending', 'active' => request('status') === 'pending'],
-        ['label' => 'Disetujui', 'href' => route('admin.returns.index') . '?status=approved', 'active' => request('status') === 'approved'],
-        ['label' => 'Ditolak', 'href' => route('admin.returns.index') . '?status=rejected', 'active' => request('status') === 'rejected'],
-    ]" class="mb-md" />
+    <style>
+        .shadow-soft {
+            box-shadow: 0px 4px 20px rgba(61, 28, 2, 0.06);
+        }
+        .shadow-hover:hover {
+            box-shadow: 0px 8px 30px rgba(61, 28, 2, 0.12);
+        }
+    </style>
 
-    <x-card padding="none">
-        <table class="w-full text-left">
-            <thead class="bg-surface-container-low border-b border-outline-variant/30">
-                <tr>
-                    <th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">Seller</th>
-                    <th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">Produk</th>
-                    <th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">Qty</th>
-                    <th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">Alasan</th>
-                    <th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">Status</th>
-                    <th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">Aksi</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-outline-variant/20">
-                @forelse ($returns as $return)
-                    <tr>
-                        <td class="px-4 py-3 font-label-md text-label-md">{{ $return->seller->name }}</td>
-                        <td class="px-4 py-3 font-body-sm text-body-sm">{{ $return->variant->product->name ?? '-' }}</td>
-                        <td class="px-4 py-3 font-body-sm text-body-sm">{{ $return->quantity }}</td>
-                        <td class="px-4 py-3 font-body-sm text-body-sm">{{ Str::limit($return->reason, 40) }}</td>
-                        <td class="px-4 py-3">
-                            <x-ui.badge :variant="match($return->status->value) {
-                                'pending' => 'warning',
-                                'approved' => 'success',
-                                'rejected' => 'error',
-                                'shipped' => 'default',
-                            }" size="sm">{{ $return->status->value }}</x-ui.badge>
-                        </td>
-                        <td class="px-4 py-3">
-                            @if ($return->status->value === 'pending')
-                                <a href="{{ route('admin.returns.show', $return) }}" class="font-label-sm text-label-sm text-brand-accent hover:underline">Proses</a>
-                            @endif
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="6" class="px-4 py-8 text-center font-body-sm text-body-sm text-on-surface-variant">
-                            Tidak ada retur ditemukan.
-                        </td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
-    </x-card>
+    {{-- Page Header --}}
+    <div class="flex justify-between items-end mb-lg">
+        <div>
+            <h2 class="font-headline-md text-headline-md text-primary mb-2">Verifikasi Barang Retur</h2>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">{{ $returns->total() }} Permintaan menunggu verifikasi</p>
+        </div>
+        <div class="flex gap-2">
+            <button class="px-4 py-2 bg-surface border border-outline-variant rounded-full font-label-sm text-on-surface flex items-center gap-2 hover:bg-surface-variant transition-colors">
+                <span class="material-symbols-outlined text-[16px]">filter_list</span>
+                Filter
+            </button>
+        </div>
+    </div>
 
-    <div class="mt-md">
+    {{-- Status Tabs --}}
+    <div class="flex gap-2 mb-lg border-b border-outline-variant/30">
+        <a href="{{ route('admin.returns.index') . '?status=' }}" class="px-4 py-2 font-label-sm {{ !request('status') ? 'text-primary-container border-b-2 border-primary-container' : 'text-on-surface-variant hover:text-primary' }} transition-colors">Semua</a>
+        <a href="{{ route('admin.returns.index') . '?status=pending' }}" class="px-4 py-2 font-label-sm {{ request('status') === 'pending' ? 'text-primary-container border-b-2 border-primary-container' : 'text-on-surface-variant hover:text-primary' }} transition-colors">Pending</a>
+        <a href="{{ route('admin.returns.index') . '?status=approved' }}" class="px-4 py-2 font-label-sm {{ request('status') === 'approved' ? 'text-primary-container border-b-2 border-primary-container' : 'text-on-surface-variant hover:text-primary' }} transition-colors">Disetujui</a>
+        <a href="{{ route('admin.returns.index') . '?status=rejected' }}" class="px-4 py-2 font-label-sm {{ request('status') === 'rejected' ? 'text-primary-container border-b-2 border-primary-container' : 'text-on-surface-variant hover:text-primary' }} transition-colors">Ditolak</a>
+    </div>
+
+    {{-- Queue Cards --}}
+    <div class="flex flex-col gap-4">
+        @forelse ($returns as $return)
+            <div class="bg-surface rounded-xl shadow-soft p-5 border {{ $return->status->value === 'pending' ? 'border-secondary-container border-2' : 'border-outline-variant' }} cursor-pointer transition-all duration-200 relative overflow-hidden hover:shadow-hover">
+                @if ($return->status->value === 'pending')
+                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary"></div>
+                @endif
+                <div class="flex justify-between items-start mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center overflow-hidden">
+                            <span class="material-symbols-outlined text-outline">storefront</span>
+                        </div>
+                        <div>
+                            <h4 class="font-label-md text-label-md text-primary">{{ $return->seller->name }}</h4>
+                            <span class="font-body-sm text-body-sm text-on-surface-variant">#RET-{{ str_pad($return->id, 4, '0', STR_PAD_LEFT) }}</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end">
+                        @php
+                            $statusColors = [
+                                'pending' => 'bg-[#FFF3CD] text-[#856404] border-[#FFEEBA]',
+                                'approved' => 'bg-[#e6f4ea] text-[#137333] border-[#ceead6]',
+                                'rejected' => 'bg-error-container text-error border-error/20',
+                                'shipped' => 'bg-surface-container text-on-surface-variant border-outline-variant',
+                            ];
+                            $statusLabels = [
+                                'pending' => 'Menunggu',
+                                'approved' => 'Disetujui',
+                                'rejected' => 'Ditolak',
+                                'shipped' => 'Dikirim',
+                            ];
+                        @endphp
+                        <span class="{{ $statusColors[$return->status->value] ?? 'bg-surface-container text-on-surface-variant border-outline-variant' }} px-3 py-1 rounded-full font-label-sm text-label-sm border">{{ $statusLabels[$return->status->value] ?? ucfirst($return->status->value) }}</span>
+                        <span class="font-body-sm text-body-sm text-on-surface-variant mt-1">{{ $return->created_at->diffForHumans() }}</span>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <p class="font-body-md text-body-md text-on-surface font-medium mb-1">{{ $return->variant->product->name ?? '-' }} {{ $return->variant->weight_grams ?? '' }}g | {{ $return->quantity }} pcs</p>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2"><span class="font-medium">Alasan:</span> {{ Str::limit($return->reason, 100) }}</p>
+                </div>
+                @if ($return->status->value === 'pending')
+                    <div class="flex justify-end">
+                        <a href="{{ route('admin.returns.show', $return) }}" class="px-4 py-2 bg-accent hover:bg-accent/90 text-white rounded-lg font-label-sm transition-colors flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[16px]">visibility</span>
+                            Verifikasi
+                        </a>
+                    </div>
+                @endif
+            </div>
+        @empty
+            <div class="bg-surface rounded-xl shadow-soft p-12 text-center">
+                <span class="material-symbols-outlined text-outline text-5xl mb-4 block">inbox</span>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">Tidak ada retur ditemukan.</p>
+            </div>
+        @endforelse
+    </div>
+
+    <div class="mt-lg">
         {{ $returns->links() }}
     </div>
 </x-layout.admin>

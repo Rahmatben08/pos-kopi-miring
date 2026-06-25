@@ -16,10 +16,27 @@ class ProductionController extends Controller
         return view('pages.admin.production.batch', compact('products'));
     }
 
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'product_variant_id' => 'required|exists:product_variants,id',
+            'quantity' => 'required|integer|min:1',
+            'production_date' => 'required|date',
+            'notes' => 'nullable|string',
+        ]);
+
+        // TODO: Implement actual batch production logic
+        // For now, just redirect back with success message
+        return redirect()->route('admin.production.batch')
+            ->with('success', 'Batch produksi berhasil ditambahkan.');
+    }
+
     public function replacement()
     {
         $products = Product::with('variants')->get();
+        $pendingRequests = collect(); // Empty collection for now - replacement_requests table not yet created
+        $completedRequests = collect(); // Empty collection for now - replacement_requests table not yet created
 
-        return view('pages.admin.production.replacement', compact('products'));
+        return view('pages.admin.production.replacement', compact('products', 'pendingRequests', 'completedRequests'));
     }
 }

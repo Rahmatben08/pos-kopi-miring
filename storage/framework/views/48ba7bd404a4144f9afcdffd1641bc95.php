@@ -38,6 +38,6 @@ unset($__defined_vars, $__key, $__value); ?>
 
 <span
     class="material-symbols-outlined <?php echo e($class); ?>"
-    style="font-variation-settings: 'FILL' <?php echo e($filled ? '1' : '0'); ?>;"
+    style="font-family: 'Material Symbols Outlined'; font-variation-settings: 'FILL' <?php echo e($filled ? '1' : '0'); ?>; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; word-wrap: normal; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga';"
 ><?php echo e($name); ?></span>
 <?php /**PATH D:\repo\kopi\laravel-kopi\resources\views/components/icons/icon.blade.php ENDPATH**/ ?>

@@ -29,7 +29,7 @@ Route::middleware(['auth', 'role:seller'])->prefix('seller')->name('seller.')->g
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
 
-    Route::get('/evaluation', [EvaluationController::class, 'index'])->name('evaluation.index');
+    Route::get('/evaluation', [EvaluationController::class, 'index'])->name('evaluation');
 
     Route::get('/production/receive', [SellerProductionController::class, 'receive'])->name('production.receive');
     Route::post('/production/receive', [SellerProductionController::class, 'store'])->name('production.receive.store');

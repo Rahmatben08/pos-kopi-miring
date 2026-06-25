@@ -1,0 +1,103 @@
+@props([
+    'title' => null,
+])
+
+<x-layout.guest :title="$title">
+    <div class="flex h-screen w-full overflow-hidden">
+        <div class="bg-brand-dark text-white shadow-xl w-[300px] flex-shrink-0 flex flex-col self-stretch">
+            <div class="p-md border-b border-white/10 flex flex-col gap-base">
+                <div class="flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-brand-accent text-[28px]" style="font-family: 'Material Symbols Outlined';">local_cafe</span>
+                    <span class="font-headline-md text-headline-md text-white italic">Kopi Miring</span>
+                </div>
+
+                <div class="flex items-center gap-sm mt-xs p-base rounded-xl bg-white/5 hover:bg-white/10 transition-colors cursor-pointer">
+                    <div class="relative">
+                        <img
+                            src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background=C8892A&color=fff"
+                            alt="{{ auth()->user()->name }}"
+                            class="w-12 h-12 rounded-full object-cover border-2 border-brand-accent/50"
+                        >
+                        <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-brand-dark"></div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-label-md text-label-md text-white">{{ auth()->user()->name }}</span>
+                        <span class="font-label-sm text-label-sm text-brand-coral bg-brand-coral/10 px-2 py-0.5 rounded-full mt-1 w-fit border border-brand-coral/20">
+                            {{ auth()->user()->role->label() }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto py-sm px-base flex flex-col gap-md custom-scrollbar">
+                <div class="flex flex-col gap-xs">
+                    <span class="font-label-sm text-label-sm text-white/50 px-sm mb-xs uppercase tracking-widest">Overview</span>
+                    <a href="{{ route('manager.dashboard') }}" class="flex items-center gap-sm px-sm py-2 rounded-r-lg transition-colors {{ request()->routeIs('manager.dashboard') ? 'bg-brand-accent/15 text-brand-accent border-l-4 border-brand-accent' : 'text-white/70 hover:text-white hover:bg-white/5 border-l-4 border-transparent' }}">
+                        <span class="material-symbols-outlined text-[20px]" style="font-family: 'Material Symbols Outlined';">dashboard</span>
+                        <span class="font-label-md text-label-md">Dashboard</span>
+                    </a>
+                    <a href="{{ route('manager.live-tracking') }}" class="flex items-center gap-sm px-sm py-2 rounded-r-lg transition-colors {{ request()->routeIs('manager.live-tracking') ? 'bg-brand-accent/15 text-brand-accent border-l-4 border-brand-accent' : 'text-white/70 hover:text-white hover:bg-white/5 border-l-4 border-transparent' }}">
+                        <span class="material-symbols-outlined text-[20px]" style="font-family: 'Material Symbols Outlined';">map</span>
+                        <span class="font-label-md text-label-md">Live Sales Tracking</span>
+                    </a>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                    <span class="font-label-sm text-label-sm text-white/50 px-sm mb-xs uppercase tracking-widest">Keuangan</span>
+                    <a href="{{ route('manager.dashboard') }}" class="flex items-center gap-sm px-sm py-2 rounded-r-lg transition-colors text-white/70 hover:text-white hover:bg-white/5 border-l-4 border-transparent">
+                        <span class="material-symbols-outlined text-[20px]" style="font-family: 'Material Symbols Outlined';">monitoring</span>
+                        <span class="font-label-md text-label-md">Laporan Keuangan</span>
+                    </a>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                    <span class="font-label-sm text-label-sm text-white/50 px-sm mb-xs uppercase tracking-widest">Penjualan</span>
+                    <a href="{{ route('manager.dashboard') }}" class="flex items-center gap-sm px-sm py-2 rounded-r-lg transition-colors text-white/70 hover:text-white hover:bg-white/5 border-l-4 border-transparent">
+                        <span class="material-symbols-outlined text-[20px]" style="font-family: 'Material Symbols Outlined';">trending_up</span>
+                        <span class="font-label-md text-label-md">Performa Seller</span>
+                    </a>
+                </div>
+
+                <div class="flex flex-col gap-xs pb-md">
+                    <span class="font-label-sm text-label-sm text-white/50 px-sm mb-xs uppercase tracking-widest">Sistem</span>
+                    <a href="{{ route('manager.dashboard') }}" class="flex items-center gap-sm px-sm py-2 rounded-r-lg transition-colors text-white/70 hover:text-white hover:bg-white/5 border-l-4 border-transparent">
+                        <span class="material-symbols-outlined text-[20px]" style="font-family: 'Material Symbols Outlined';">history</span>
+                        <span class="font-label-md text-label-md">Audit Log</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="mt-auto p-base border-t border-white/10 bg-black/20">
+                <a href="#" class="flex items-center gap-sm px-sm py-2 rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition-colors group">
+                    <span class="material-symbols-outlined text-[20px]" style="font-family: 'Material Symbols Outlined';">settings</span>
+                    <span class="font-label-md text-label-md">Pengaturan</span>
+                </a>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="flex items-center gap-sm px-sm py-2 rounded-lg text-error hover:bg-error/10 transition-colors w-full mt-xs">
+                        <span class="material-symbols-outlined text-[20px]" style="font-family: 'Material Symbols Outlined';">logout</span>
+                        <span class="font-label-md text-label-md">Keluar</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <main class="flex-1 flex flex-col h-full bg-surface-bright overflow-hidden">
+            <header class="h-16 border-b border-outline-variant/30 flex items-center px-md justify-between bg-surface/50 backdrop-blur-sm">
+                <h1 class="font-headline-md text-headline-md text-primary">{{ $title ?? 'Dashboard' }}</h1>
+                <div class="flex items-center gap-sm">
+                    <button class="p-2 rounded-full hover:bg-surface-variant transition-colors text-on-surface-variant">
+                        <span class="material-symbols-outlined" style="font-family: 'Material Symbols Outlined';">search</span>
+                    </button>
+                    <button class="p-2 rounded-full hover:bg-surface-variant transition-colors text-on-surface-variant">
+                        <span class="material-symbols-outlined" style="font-family: 'Material Symbols Outlined';">help</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="flex-1 overflow-auto p-md">
+                {{ $slot }}
+            </div>
+        </main>
+    </div>
+</x-layout.guest>

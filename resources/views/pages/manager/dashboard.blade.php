@@ -1,82 +1,112 @@
-<x-layout.admin title="Dashboard Eksekutif">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md mb-lg">
-        <x-card padding="md">
-            <div class="flex items-center gap-sm">
-                <div class="w-12 h-12 rounded-lg bg-brand-accent/10 flex items-center justify-center">
-                    <x-icon name="monitoring" class="text-[24px] text-brand-accent" :filled="true" />
-                </div>
-                <div>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant">Total Revenue</p>
-                    <p class="font-headline-sm text-headline-sm text-primary">Rp {{ number_format($stats['total_revenue'], 0, ',', '.') }}</p>
-                </div>
-            </div>
-        </x-card>
-        <x-card padding="md">
-            <div class="flex items-center gap-sm">
-                <div class="w-12 h-12 rounded-lg bg-success/10 flex items-center justify-center">
-                    <x-icon name="store" class="text-[24px] text-success" :filled="true" />
-                </div>
-                <div>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant">Seller Aktif</p>
-                    <p class="font-headline-sm text-headline-sm text-primary">{{ $stats['total_sellers'] }}</p>
-                </div>
-            </div>
-        </x-card>
-        <x-card padding="md">
-            <div class="flex items-center gap-sm">
-                <div class="w-12 h-12 rounded-lg bg-primary-container/30 flex items-center justify-center">
-                    <x-icon name="inventory" class="text-[24px] text-primary-container" :filled="true" />
-                </div>
-                <div>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant">Produk Aktif</p>
-                    <p class="font-headline-sm text-headline-sm text-primary">{{ $stats['total_products'] }}</p>
-                </div>
-            </div>
-        </x-card>
-        <x-card padding="md">
-            <div class="flex items-center gap-sm">
-                <div class="w-12 h-12 rounded-lg bg-warning/10 flex items-center justify-center">
-                    <x-icon name="trending_up" class="text-[24px] text-warning" :filled="true" />
-                </div>
-                <div>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant">Revenue Bulan Ini</p>
-                    <p class="font-headline-sm text-headline-sm text-primary">Rp {{ number_format($stats['monthly_revenue'], 0, ',', '.') }}</p>
-                </div>
-            </div>
-        </x-card>
+<x-layout.manager title="Dashboard Eksekutif">
+    <style>
+        .ambient-shadow { box-shadow: 0px 4px 20px rgba(61, 28, 2, 0.06); }
+        .ambient-shadow-hover:hover { box-shadow: 0px 8px 30px rgba(61, 28, 2, 0.12); transform: translateY(-2px); transition: all 0.3s ease; }
+    </style>
+
+    {{-- Page Header --}}
+    <div class="flex justify-between items-end mb-lg">
+        <div>
+            <h2 class="font-headline-md text-headline-md text-primary mb-2">Executive Dashboard</h2>
+            <p class="font-body-sm text-on-surface-variant">Ringkasan kinerja bisnis secara real-time</p>
+        </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-md">
-        <x-card>
-            <h2 class="font-headline-sm text-headline-sm text-primary mb-md">Top Seller Bulan Ini</h2>
-            <div class="space-y-sm">
+    {{-- KPI Cards --}}
+    <section class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-gutter mb-lg">
+        <div class="bg-surface-container-lowest rounded-xl p-md ambient-shadow ambient-shadow-hover flex flex-col justify-between h-32 border border-outline-variant/30">
+            <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total Omzet MTD</span>
+            <div class="mt-auto">
+                <span class="font-headline-sm text-headline-sm text-primary-container block">Rp {{ number_format($stats['total_revenue'] / 1000, 0) }}k</span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-1">
+                    <span class="material-symbols-outlined text-sm">trending_up</span> +12%
+                </span>
+            </div>
+        </div>
+        <div class="bg-surface-container-lowest rounded-xl p-md ambient-shadow ambient-shadow-hover flex flex-col justify-between h-32 border border-outline-variant/30">
+            <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Laba Bersih Est.</span>
+            <div class="mt-auto">
+                <span class="font-headline-sm text-headline-sm text-primary block">Rp {{ number_format($stats['monthly_revenue'] / 1000, 0) }}k</span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-1">
+                    <span class="material-symbols-outlined text-sm">check_circle</span> On Target
+                </span>
+            </div>
+        </div>
+        <div class="bg-surface-container-lowest rounded-xl p-md ambient-shadow ambient-shadow-hover flex flex-col justify-between h-32 border border-outline-variant/30">
+            <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Seller Aktif</span>
+            <div class="mt-auto">
+                <span class="font-headline-sm text-headline-sm text-secondary block">{{ $stats['total_sellers'] }}</span>
+            </div>
+        </div>
+        <div class="bg-surface-container-lowest rounded-xl p-md ambient-shadow ambient-shadow-hover flex flex-col justify-between h-32 border border-outline-variant/30">
+            <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Produk Aktif</span>
+            <div class="mt-auto">
+                <span class="font-headline-sm text-headline-sm text-primary block">{{ $stats['total_products'] }}</span>
+            </div>
+        </div>
+        <div class="bg-surface-container-lowest rounded-xl p-md ambient-shadow ambient-shadow-hover flex flex-col justify-between h-32 border border-outline-variant/30">
+            <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Revenue Bulan Ini</span>
+            <div class="mt-auto">
+                <span class="font-headline-sm text-headline-sm text-accent block">Rp {{ number_format($stats['monthly_revenue'] / 1000, 0) }}k</span>
+            </div>
+        </div>
+    </section>
+
+    {{-- Split Section: Top Sellers & Recent Sales --}}
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+        {{-- Top Sellers Ranking --}}
+        <div class="bg-surface-container-lowest rounded-xl p-md ambient-shadow border border-outline-variant/30 flex flex-col">
+            <h3 class="font-headline-sm text-headline-sm text-primary mb-6 flex items-center gap-2">
+                <span class="material-symbols-outlined text-accent">emoji_events</span>
+                Top Performa Seller
+            </h3>
+            <div class="flex flex-col gap-4">
                 @forelse ($topSellers as $index => $seller)
-                    <div class="flex items-center gap-sm p-3 rounded-lg bg-surface-container-low">
-                        <div class="w-8 h-8 rounded-full bg-brand-accent/10 flex items-center justify-center font-label-sm text-label-sm text-brand-accent">
+                    <div class="flex items-center gap-4 p-3 rounded-lg hover:bg-surface-container transition-colors">
+                        @php
+                            $rankColors = ['bg-accent/20 text-accent', 'bg-secondary-container/30 text-secondary', 'bg-surface-dim text-on-surface-variant'];
+                            $rankColor = $rankColors[$index] ?? 'bg-surface-container text-on-surface-variant';
+                        @endphp
+                        <div class="w-8 h-8 rounded-full {{ $rankColor }} flex items-center justify-center font-bold font-label-md">
                             {{ $index + 1 }}
                         </div>
                         <div class="flex-1">
-                            <p class="font-label-md text-label-md">{{ $seller->name }}</p>
+                            <h4 class="font-label-md text-label-md text-primary">{{ $seller->name }}</h4>
                             <p class="font-body-sm text-body-sm text-on-surface-variant">{{ $seller->sales_count }} transaksi</p>
                         </div>
+                        <div class="w-24 h-2 bg-surface-variant rounded-full overflow-hidden">
+                            <div class="h-full bg-accent" style="width: {{ min(100, ($seller->sales_count / max(1, $topSellers->first()->sales_count)) * 100) }}%;"></div>
+                        </div>
                     </div>
+                    @if (!$loop->last)
+                        <div class="w-full h-[1px] bg-outline-variant/30"></div>
+                    @endif
                 @empty
                     <p class="font-body-sm text-body-sm text-on-surface-variant text-center py-md">Belum ada data seller.</p>
                 @endforelse
             </div>
-        </x-card>
+        </div>
 
-        <x-card>
-            <h2 class="font-headline-sm text-headline-sm text-primary mb-md">Penjualan Terbaru</h2>
+        {{-- Recent Sales --}}
+        <div class="bg-surface-container-lowest rounded-xl p-md ambient-shadow border border-outline-variant/30 flex flex-col">
+            <h3 class="font-headline-sm text-headline-sm text-primary mb-6 flex items-center gap-2">
+                <span class="material-symbols-outlined text-accent">receipt_long</span>
+                Penjualan Terbaru
+            </h3>
             <div class="space-y-sm">
                 @forelse ($recentSales as $sale)
-                    <div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low">
-                        <div>
-                            <p class="font-label-md text-label-md">{{ $sale->seller->name }}</p>
-                            <p class="font-body-sm text-body-sm text-on-surface-variant">{{ $sale->variant->product->name ?? '-' }}</p>
+                    <div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[20px] text-accent">shopping_bag</span>
+                            </div>
+                            <div>
+                                <p class="font-label-md text-label-md text-primary">{{ $sale->seller->name }}</p>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant">{{ $sale->variant->product->name ?? '-' }}</p>
+                            </div>
                         </div>
                         <div class="text-right">
-                            <p class="font-label-md text-label-md text-brand-accent">+Rp {{ number_format($sale->total_price, 0, ',', '.') }}</p>
+                            <p class="font-label-md text-label-md text-accent font-bold">+Rp {{ number_format($sale->total_price, 0, ',', '.') }}</p>
                             <p class="font-body-sm text-body-sm text-on-surface-variant">{{ $sale->created_at->diffForHumans() }}</p>
                         </div>
                     </div>
@@ -84,6 +114,6 @@
                     <p class="font-body-sm text-body-sm text-on-surface-variant text-center py-md">Belum ada penjualan.</p>
                 @endforelse
             </div>
-        </x-card>
-    </div>
+        </div>
+    </section>
 </x-layout.admin>

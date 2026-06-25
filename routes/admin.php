@@ -42,6 +42,7 @@ Route::middleware(['auth', 'role:super_admin,admin'])->prefix('admin')->name('ad
     Route::get('orders/{order}', [OrderController::class, 'show'])->name('orders.show');
 
     Route::get('production/batch', [ProductionController::class, 'batch'])->name('production.batch');
+    Route::post('production/batch', [ProductionController::class, 'store'])->name('production.store');
     Route::get('production/replacement', [ProductionController::class, 'replacement'])->name('production.replacement');
 
     Route::get('reports/financial', [ReportController::class, 'financial'])->name('reports.financial');
