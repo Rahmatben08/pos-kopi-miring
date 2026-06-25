@@ -10,7 +10,7 @@ class StockController extends Controller
 {
     public function index()
     {
-        $products = Product::with('variants')
+        $products = Product::with(['variants', 'primaryImage'])
             ->where('is_active', true)
             ->paginate(15);
 

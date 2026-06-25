@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Models\Sale;
-use App\Models\Return as ReturnModel;
+use App\Models\ProductReturn as ReturnModel;
 use App\Models\User;
 use App\Models\Payment;
 use App\Models\Notification;

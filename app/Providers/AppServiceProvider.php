@@ -50,11 +50,10 @@ class AppServiceProvider extends ServiceProvider
         Blade::component('ui.badge', Badge::class);
         Blade::component('ui.alert', Alert::class);
 
-        Blade::component('navigation.sidebar-admin', SidebarAdmin::class);
-        Blade::component('navigation.sidebar-admin-item', SidebarAdminItem::class);
-        Blade::component('navigation.sidebar-admin-header', SidebarAdminHeader::class);
-        Blade::component('navigation.sidebar-seller-item', SidebarSellerItem::class);
-        Blade::component('navigation.bottom-nav-item', BottomNavItem::class);
+        Blade::component('navigation-sidebar-admin-item', SidebarAdminItem::class);
+        Blade::component('navigation-sidebar-admin-header', SidebarAdminHeader::class);
+        Blade::component('navigation-sidebar-seller-item', SidebarSellerItem::class);
+        Blade::component('navigation-bottom-nav-item', BottomNavItem::class);
 
         Blade::component('icon', Icon::class);
         Blade::component('card', \App\View\Components\Card::class);

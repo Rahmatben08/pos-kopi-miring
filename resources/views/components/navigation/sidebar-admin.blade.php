@@ -1,4 +1,4 @@
-<x-card padding="none" class="bg-brand-dark text-white shadow-xl h-screen w-[300px] flex-shrink-0 flex flex-col">
+<div class="bg-brand-dark text-white shadow-xl w-[300px] flex-shrink-0 flex flex-col self-stretch">
     <div class="p-md border-b border-white/10 flex flex-col gap-base">
         <x-navigation.sidebar-admin-header />
 
@@ -37,4 +37,4 @@
             </button>
         </form>
     </div>
-</x-card>
+</div>

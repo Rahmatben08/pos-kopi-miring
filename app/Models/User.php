@@ -35,6 +35,11 @@ class User extends Authenticatable
         return $this->hasOne(SellerProfile::class);
     }
 
+    public function sales(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Sale::class, 'seller_id');
+    }
+
     public function isAdmin(): bool
     {
         return in_array($this->role, [\App\Enums\UserRole::SuperAdmin, \App\Enums\UserRole::Admin]);

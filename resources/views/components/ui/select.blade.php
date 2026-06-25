@@ -19,8 +19,14 @@
         @if ($required) required @endif
     >
         <option value="">{{ $placeholder }}</option>
-        @foreach ($options as $value => $label)
-            <option value="{{ $value }}" @selected(old($name, $value ?? '') == $value)>{{ $label }}</option>
+        @foreach ($options as $optValue => $optLabel)
+            @if (is_array($optLabel))
+                {{-- Handle array format: ['value' => 'x', 'label' => 'Y'] --}}
+                <option value="{{ $optLabel['value'] }}" @selected(old($name, $value ?? '') == $optLabel['value'])>{{ $optLabel['label'] }}</option>
+            @else
+                {{-- Handle simple key-value format: 'key' => 'Label' --}}
+                <option value="{{ $optValue }}" @selected(old($name, $value ?? '') == $optValue)>{{ $optLabel }}</option>
+            @endif
         @endforeach
     </select>
     @error($name)

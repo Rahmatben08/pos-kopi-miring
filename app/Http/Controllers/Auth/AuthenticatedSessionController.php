@@ -32,7 +32,7 @@ class AuthenticatedSessionController extends Controller
             default => RouteServiceProvider::HOME,
         };
 
-        return redirect()->intended($redirect);
+        return redirect($redirect);
     }
 
     public function destroy(Request $request): RedirectResponse

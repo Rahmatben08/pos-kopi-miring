@@ -11,7 +11,7 @@
                     <x-icon name="dashboard" class="text-[20px]" :filled="request()->routeIs('admin.dashboard')" />
                     <span class="font-label-md text-label-md">Dashboard</span>
                 </x-navigation.sidebar-admin-item>
-                <x-navigation-sidebar-admin-item :href="route('admin.notifications')" :active="request()->routeIs('admin.notifications')">
+                <x-navigation-sidebar-admin-item :href="route('admin.notifications.index')" :active="request()->routeIs('admin.notifications')">
                     <x-icon name="notifications" class="text-[20px]" :filled="request()->routeIs('admin.notifications')" />
                     <span class="font-label-md text-label-md">Notifikasi</span>
                 </x-navigation-sidebar-admin-item>
@@ -19,7 +19,7 @@
 
             <div class="flex flex-col gap-xs">
                 <span class="font-label-sm text-label-sm text-white/50 px-sm mb-xs uppercase tracking-widest">Keuangan</span>
-                <x-navigation-sidebar-admin-item :href="route('admin.sales.verify')" :active="request()->routeIs('admin.sales.verify')">
+                <x-navigation-sidebar-admin-item :href="route('admin.sales.index')" :active="request()->routeIs('admin.sales.*')">
                     <x-icon name="account_balance" class="text-[20px]" :filled="request()->routeIs('admin.sales.verify')" />
                     <span class="font-label-md text-label-md">Verifikasi Transfer</span>
                 </x-navigation-sidebar-admin-item>
