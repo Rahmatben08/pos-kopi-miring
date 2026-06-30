@@ -38,8 +38,8 @@
                 <x-ui.select
                     name="variant_id"
                     label="Produk yang Diretur"
-                    :options="$sales->map(fn($s) => ['value' => $s->variant_id, 'label' => ($s->variant->product->name ?? '-') . ' - ' . $s->variant->weight_grams . 'g'])->toArray()"
-                    placeholder="Pilih produk dari pembelian sebelumnya..."
+                    :options="$sellerStocks->map(fn($s) => ['value' => $s->variant_id, 'label' => ($s->variant->product->name ?? '-') . ' - ' . $s->variant->weight_grams . 'g (Stok: ' . $s->quantity . ')'])->toArray()"
+                    placeholder="Pilih produk dari stok Anda..."
                     required
                 />
             </section>

@@ -20,17 +20,16 @@
                     <dt class="font-label-sm text-label-sm text-on-surface-variant">Seller</dt>
                     <dd class="font-body-md text-body-md text-primary font-medium">{{ $sale->seller->name }}</dd>
                 </div>
-                <div class="flex justify-between py-3 border-b border-outline-variant/20">
-                    <dt class="font-label-sm text-label-sm text-on-surface-variant">Produk</dt>
-                    <dd class="font-body-md text-body-md text-primary">{{ $sale->variant->product->name ?? '-' }}</dd>
-                </div>
-                <div class="flex justify-between py-3 border-b border-outline-variant/20">
-                    <dt class="font-label-sm text-label-sm text-on-surface-variant">Varian</dt>
-                    <dd class="font-body-md text-body-md text-primary">{{ $sale->variant->weight_grams }}g</dd>
-                </div>
-                <div class="flex justify-between py-3 border-b border-outline-variant/20">
-                    <dt class="font-label-sm text-label-sm text-on-surface-variant">Kuantitas</dt>
-                    <dd class="font-body-md text-body-md text-primary">{{ $sale->quantity }} pcs</dd>
+                <div class="py-3 border-b border-outline-variant/20">
+                    <dt class="font-label-sm text-label-sm text-on-surface-variant mb-2">Item Terjual</dt>
+                    <dd class="space-y-2">
+                        @foreach($sale->details as $detail)
+                        <div class="flex justify-between items-center bg-surface-container-low p-2 rounded">
+                            <span class="font-body-md text-body-md text-primary">{{ $detail->variant->product->name ?? '-' }} ({{ $detail->variant->weight_grams }}g)</span>
+                            <span class="font-body-md text-body-md text-primary font-medium">{{ $detail->quantity }} pcs</span>
+                        </div>
+                        @endforeach
+                    </dd>
                 </div>
                 <div class="flex justify-between py-3 border-b border-outline-variant/20">
                     <dt class="font-label-sm text-label-sm text-on-surface-variant">Tanggal Penjualan</dt>

@@ -10,7 +10,8 @@
         $criticalStock = $products->filter(fn($p) => $p->variants->sum('stock_quantity') < 50)->count();
     @endphp
 
-    {{-- Page Header --}}
+    <div x-data="{ showAllocateModal: {{ $errors->any() ? 'true' : 'false' }} }">
+        {{-- Page Header --}}
     <div class="flex justify-between items-end mb-lg">
         <div>
             <h2 class="font-headline-md text-headline-md text-primary mb-2">Stok Gudang Utama</h2>
@@ -27,6 +28,10 @@
                     <span class="font-label-sm text-label-sm text-on-surface-variant">Stok Menipis</span>
                 </label>
             </form>
+            <button @click="showAllocateModal = true" class="bg-primary text-on-primary hover:bg-primary/90 px-4 py-2 rounded-lg font-label-md transition-colors flex items-center gap-2">
+                <span class="material-symbols-outlined text-[20px]">local_shipping</span>
+                Alokasi Stok
+            </button>
         </div>
     </div>
 
@@ -113,5 +118,45 @@
 
     <div class="mt-lg">
         {{ $products->links() }}
+    </div>
+
+    {{-- Allocate Stock Modal --}}
+    <x-ui.modal x-show="showAllocateModal" title="Alokasi Stok ke Seller" @close="showAllocateModal = false">
+        <form action="{{ route('admin.stock.allocate') }}" method="POST" class="space-y-md">
+            @csrf
+            <div>
+                <label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Pilih Seller</label>
+                <select name="seller_id" required class="w-full bg-surface-bright border border-outline-variant rounded-lg px-4 py-2 font-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+                    <option value="">-- Pilih Seller --</option>
+                    @foreach($sellers as $seller)
+                        <option value="{{ $seller->id }}">{{ $seller->sellerProfile->store_name ?? $seller->name }}</option>
+                    @endforeach
+                </select>
+                @error('seller_id') <p class="text-error text-xs mt-1">{{ $message }}</p> @enderror
+            </div>
+
+            <div>
+                <label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Pilih Produk & Varian</label>
+                <select name="variant_id" required class="w-full bg-surface-bright border border-outline-variant rounded-lg px-4 py-2 font-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+                    <option value="">-- Pilih Varian Produk --</option>
+                    @foreach($products as $product)
+                        @foreach($product->variants as $variant)
+                            <option value="{{ $variant->id }}" {{ $variant->stock_quantity <= 0 ? 'disabled' : '' }}>
+                                {{ $product->name }} ({{ $variant->weight_grams }}g) - Stok Gudang: {{ $variant->stock_quantity }}
+                            </option>
+                        @endforeach
+                    @endforeach
+                </select>
+                @error('variant_id') <p class="text-error text-xs mt-1">{{ $message }}</p> @enderror
+            </div>
+
+            <x-ui.input name="quantity" type="number" label="Jumlah (pcs)" placeholder="Contoh: 50" required min="1" />
+            
+            <div class="flex justify-end gap-sm pt-sm">
+                <x-ui.button variant="ghost" @click="showAllocateModal = false" type="button">Batal</x-ui.button>
+                <x-ui.button variant="primary" type="submit">Alokasikan</x-ui.button>
+            </div>
+        </form>
+    </x-ui.modal>
     </div>
 </x-layout.admin>

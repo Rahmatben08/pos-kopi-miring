@@ -46,7 +46,10 @@
                 </div>
                 <div class="space-y-md">
                     <div x-data="{ selected: null }" class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
-                        @forelse ($products as $product)
+                        @php
+                            $uniqueProducts = $sellerStocks->map(fn($s) => $s->variant->product)->unique('id');
+                        @endphp
+                        @forelse ($uniqueProducts as $product)
                             <label
                                 class="p-4 rounded-lg border cursor-pointer transition-all"
                                 :class="selected == {{ $product->id }} ? 'border-accent bg-accent/5 ambient-shadow' : 'border-outline-variant/30 hover:border-outline-variant'"
@@ -54,36 +57,64 @@
                                 <input type="radio" name="product_id" value="{{ $product->id }}" class="sr-only" x-model="selected">
                                 <p class="font-label-md text-label-md">{{ $product->name }}</p>
                                 <p class="font-body-sm text-body-sm text-on-surface-variant">{{ $product->origin ?? 'Indonesia' }}</p>
-                                @if ($product->variants->isNotEmpty())
-                                    <p class="font-label-sm text-label-sm text-accent mt-sm">Mulai Rp {{ number_format($product->variants->min('selling_price'), 0, ',', '.') }}</p>
-                                @endif
                             </label>
                         @empty
-                            <p class="col-span-full text-center font-body-sm text-body-sm text-on-surface-variant py-md">Tidak ada produk tersedia.</p>
+                            <p class="col-span-full text-center font-body-sm text-body-sm text-on-surface-variant py-md">Anda belum memiliki stok produk untuk dijual.</p>
                         @endforelse
                     </div>
                 </div>
             </section>
 
             {{-- Section 2: Detail Transaksi --}}
-            <section class="mb-lg">
-                <div class="flex items-center gap-sm mb-md border-b border-surface-variant pb-xs">
-                    <span class="material-symbols-outlined text-secondary">receipt_long</span>
-                    <h3 class="font-headline-sm text-headline-sm text-on-surface">2. Detail Transaksi</h3>
-                </div>
-                <div class="space-y-md">
-                    <x-ui.select
-                        name="variant_id"
-                        label="Pilih Varian"
-                        :options="$products->flatMap(fn($p) => $p->variants->map(fn($v) => ['value' => $v->id, 'label' => "{$p->name} - {$v->weight_grams}g (Stok: {$v->stock_quantity})", 'data-product' => $p->name])->toArray())"
-                        placeholder="Pilih varian..."
-                        required
-                    />
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
-                        <x-ui.input name="quantity" label="Kuantitas" type="number" placeholder="10" required />
-                        <x-ui.input name="sale_date" label="Tanggal Penjualan" type="date" :value="now()->toDateString()" required />
+            <section class="mb-lg" x-data="{
+                items: [{ variant_id: '', quantity: 1 }],
+                addItem() {
+                    this.items.push({ variant_id: '', quantity: 1 });
+                },
+                removeItem(index) {
+                    if(this.items.length > 1) {
+                        this.items.splice(index, 1);
+                    }
+                }
+            }">
+                <div class="flex items-center justify-between mb-md border-b border-surface-variant pb-xs">
+                    <div class="flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-secondary">receipt_long</span>
+                        <h3 class="font-headline-sm text-headline-sm text-on-surface">2. Detail Transaksi</h3>
                     </div>
-                    <x-ui.input name="notes" label="Catatan (opsional)" placeholder="Catatan penjualan..." />
+                    <button type="button" @click="addItem" class="text-sm text-primary hover:text-primary-container font-medium flex items-center gap-1">
+                        <span class="material-symbols-outlined text-sm">add</span> Tambah Item
+                    </button>
+                </div>
+                
+                <div class="space-y-md">
+                    <template x-for="(item, index) in items" :key="index">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-md p-4 bg-surface-container-lowest border border-outline-variant/50 rounded-lg relative">
+                            <div class="md:col-span-7">
+                                <label class="block font-label-md text-label-md text-on-surface mb-2">Pilih Varian</label>
+                                <select x-bind:name="`items[${index}][variant_id]`" x-model="item.variant_id" required class="w-full bg-surface-container-low border border-outline-variant rounded-md px-4 py-2 focus:ring-1 focus:ring-primary">
+                                    <option value="">Pilih varian...</option>
+                                    @foreach($sellerStocks as $s)
+                                        <option value="{{ $s->variant->id }}">{{ $s->variant->product->name }} - {{ $s->variant->weight_grams }}g (Stok: {{ $s->quantity }})</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="md:col-span-4">
+                                <label class="block font-label-md text-label-md text-on-surface mb-2">Kuantitas</label>
+                                <input type="number" x-bind:name="`items[${index}][quantity]`" x-model="item.quantity" min="1" required class="w-full bg-surface-container-low border border-outline-variant rounded-md px-4 py-2 focus:ring-1 focus:ring-primary">
+                            </div>
+                            <div class="md:col-span-1 flex items-end justify-end">
+                                <button type="button" @click="removeItem(index)" class="p-2 text-error hover:bg-error-container rounded-md transition-colors" x-show="items.length > 1">
+                                    <span class="material-symbols-outlined text-[20px]">delete</span>
+                                </button>
+                            </div>
+                        </div>
+                    </template>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-md mt-4">
+                        <x-ui.input name="sale_date" label="Tanggal Penjualan" type="date" :value="now()->toDateString()" required />
+                        <x-ui.input name="notes" label="Catatan (opsional)" placeholder="Catatan penjualan..." />
+                    </div>
                 </div>
             </section>
 

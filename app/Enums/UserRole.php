@@ -14,7 +14,7 @@ enum UserRole: string
     {
         return match ($this) {
             self::SuperAdmin => 'Super Admin',
-            self::Admin => 'Admin',
+            self::Admin => 'Admin Operasional',
             self::Manager => 'Manajer',
             self::Seller => 'Seller',
             self::Produksi => 'Tim Produksi',

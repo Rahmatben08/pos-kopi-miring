@@ -17,17 +17,13 @@ $sizeClasses = match ($size) {
 @endphp
 
 <div
-    x-data="{ open: @js($show) }"
-    @keydown.escape.window="open = false"
-    class="fixed inset-0 z-50 flex items-center justify-center p-4"
-    x-show="open"
+    {{ $attributes->merge(['class' => 'fixed inset-0 z-50 flex items-center justify-center p-4']) }}
+    @keydown.escape.window="$dispatch('close')"
     x-cloak
-    style="display: none;"
 >
     <div
         class="fixed inset-0 bg-black/50"
-        @click="open = false"
-        x-show="open"
+        @click="$dispatch('close')"
         x-transition:enter="transition ease-out duration-200"
         x-transition:enter-start="opacity-0"
         x-transition:enter-end="opacity-100"
@@ -38,7 +34,6 @@ $sizeClasses = match ($size) {
 
     <div
         class="relative bg-surface-bright rounded-xl shadow-level-2 w-full {{ $sizeClasses }} max-h-[90vh] overflow-y-auto"
-        x-show="open"
         x-transition:enter="transition ease-out duration-200"
         x-transition:enter-start="opacity-0 scale-95"
         x-transition:enter-end="opacity-100 scale-100"
@@ -49,7 +44,7 @@ $sizeClasses = match ($size) {
         @if ($title)
         <div class="flex items-center justify-between p-4 border-b border-outline-variant/30">
             <h3 class="font-headline-sm text-headline-sm text-on-surface">{{ $title }}</h3>
-            <button @click="open = false" class="p-1 rounded-full hover:bg-surface-container-low">
+            <button type="button" @click="$dispatch('close')" class="p-1 rounded-full hover:bg-surface-container-low text-on-surface-variant">
                 <x-icon name="close" class="text-[20px]" />
             </button>
         </div>

@@ -7,12 +7,17 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Payment extends Model
 {
+    use \App\Traits\Auditable;
+
     protected $fillable = [
         'seller_id',
         'amount',
         'due_date',
         'paid_at',
         'status',
+        'bank_name',
+        'account_number',
+        'proof_path',
     ];
 
     protected $casts = [

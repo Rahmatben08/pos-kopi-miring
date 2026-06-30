@@ -59,4 +59,9 @@ class User extends Authenticatable
     {
         return $this->role === \App\Enums\UserRole::Manager;
     }
+
+    public function isProduksi(): bool
+    {
+        return $this->role === \App\Enums\UserRole::Produksi;
+    }
 }

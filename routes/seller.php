@@ -17,6 +17,7 @@ Route::middleware(['auth', 'role:seller'])->prefix('seller')->name('seller.')->g
     Route::post('/sales', [SaleController::class, 'store'])->name('sales.store');
     Route::get('/sales/history', [SaleController::class, 'history'])->name('sales.history');
     Route::get('/sales/success', [SaleController::class, 'success'])->name('sales.success');
+    Route::get('/sales/{sale}/print', [SaleController::class, 'printReceipt'])->name('sales.print');
 
     Route::get('/stock', [StockController::class, 'index'])->name('stock.index');
 
@@ -25,6 +26,8 @@ Route::middleware(['auth', 'role:seller'])->prefix('seller')->name('seller.')->g
     Route::get('/returns/status', [ReturnController::class, 'status'])->name('returns.status');
 
     Route::get('/payments', [PaymentController::class, 'index'])->name('payments.index');
+    Route::get('/payments/{payment}/edit', [PaymentController::class, 'edit'])->name('payments.edit');
+    Route::post('/payments/{payment}', [PaymentController::class, 'update'])->name('payments.update');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');

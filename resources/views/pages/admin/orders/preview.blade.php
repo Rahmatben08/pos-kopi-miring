@@ -10,9 +10,21 @@
             border-radius: 0;
         }
         @media print {
-            body { background: white; margin: 0; padding: 0; }
-            .no-print { display: none; }
-            .a4-paper { box-shadow: none; margin: 0; width: 100%; height: auto; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            body { background: white !important; margin: 0; padding: 0; font-size: 11pt; }
+            header, aside, nav, .no-print { display: none !important; }
+            main { padding: 0 !important; overflow: visible !important; }
+            .a4-paper {
+                box-shadow: none !important;
+                margin: 0 !important;
+                padding: 15mm !important;
+                width: 100% !important;
+                min-height: auto !important;
+                page-break-after: avoid;
+            }
+            table { border-collapse: collapse !important; }
+            thead { display: table-header-group; }
+            tr { page-break-inside: avoid; }
         }
     </style>
 
@@ -21,20 +33,25 @@
         <div class="no-print sticky top-0 z-40 bg-surface-container-low border-b border-outline-variant px-margin-desktop py-md flex justify-between items-center shadow-sm">
             <div>
                 <h1 class="font-headline-sm text-headline-sm text-primary">Preview Surat Order</h1>
-                <p class="font-body-sm text-body-sm text-on-surface-variant">SO-{{ str_pad($order->id, 5, '0', STR_PAD_LEFT) }}</p>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">{{ $order->order_number }}</p>
             </div>
-            <div class="flex gap-4">
-                <a href="{{ route('admin.orders.create') }}" class="px-6 py-2 rounded-DEFAULT bg-surface-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-colors flex items-center gap-2">
-                    <span class="material-symbols-outlined text-[18px]">edit</span>
-                    Edit Data
-                </a>
-                <button onclick="window.print()" class="px-6 py-2 rounded-DEFAULT bg-accent text-white font-label-md text-label-md hover:bg-yellow-600 transition-colors flex items-center gap-2">
-                    <span class="material-symbols-outlined text-[18px]">download</span>
-                    Download PDF
-                </button>
-                <button class="px-6 py-2 rounded-DEFAULT bg-success text-on-success font-label-md text-label-md hover:bg-green-800 transition-colors flex items-center gap-2">
-                    <span class="material-symbols-outlined text-[18px]">mail</span>
-                    Kirim via Email
+            <div class="flex gap-4 items-center">
+                @if($order->status === 'pending')
+                    <form action="{{ route('admin.orders.approve', $order) }}" method="POST" class="m-0">
+                        @csrf
+                        <button type="submit" class="px-6 py-2 rounded-DEFAULT bg-success text-white font-label-md text-label-md hover:bg-green-700 transition-colors flex items-center gap-2 shadow-md">
+                            <span class="material-symbols-outlined text-[18px]">check_circle</span>
+                            Approve & Proses Stok
+                        </button>
+                    </form>
+                @else
+                    <span class="px-4 py-1.5 rounded-full bg-surface-variant text-on-surface-variant font-label-sm border border-outline-variant/30">
+                        Status: {{ ucfirst($order->status) }}
+                    </span>
+                @endif
+                <button onclick="window.print()" class="px-6 py-2 rounded-DEFAULT bg-accent text-white font-label-md text-label-md hover:bg-yellow-600 transition-colors flex items-center gap-2 shadow-sm">
+                    <span class="material-symbols-outlined text-[18px]">print</span>
+                    Cetak Surat Jalan
                 </button>
             </div>
         </div>
@@ -104,16 +121,18 @@
                             </tr>
                         </thead>
                         <tbody class="font-body-sm">
+                            @foreach($order->items as $index => $item)
                             <tr class="border-b border-outline-variant/30 hover:bg-surface-container-lowest transition-colors">
-                                <td class="py-sm px-sm text-center text-on-surface-variant">1</td>
-                                <td class="py-sm px-sm font-medium text-primary">{{ $order->variant->product->name ?? 'Produk' }}</td>
+                                <td class="py-sm px-sm text-center text-on-surface-variant">{{ $index + 1 }}</td>
+                                <td class="py-sm px-sm font-medium text-primary">{{ $item->variant->product->name ?? 'Produk' }}</td>
                                 <td class="py-sm px-sm">
-                                    <span class="inline-block bg-[#F5ECD7] text-primary px-2 py-0.5 rounded-full text-xs">{{ $order->variant->weight_grams }}g</span>
+                                    <span class="inline-block bg-[#F5ECD7] text-primary px-2 py-0.5 rounded-full text-xs">{{ $item->variant->weight_grams }}g</span>
                                 </td>
-                                <td class="py-sm px-sm text-center">{{ $order->quantity }} pcs</td>
-                                <td class="py-sm px-sm text-right">Rp {{ number_format($order->variant->selling_price, 0, ',', '.') }}</td>
-                                <td class="py-sm px-sm text-right font-medium">Rp {{ number_format($order->total_price, 0, ',', '.') }}</td>
+                                <td class="py-sm px-sm text-center">{{ $item->quantity }} pcs</td>
+                                <td class="py-sm px-sm text-right">Rp {{ number_format($item->price, 0, ',', '.') }}</td>
+                                <td class="py-sm px-sm text-right font-medium">Rp {{ number_format($item->subtotal, 0, ',', '.') }}</td>
                             </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>

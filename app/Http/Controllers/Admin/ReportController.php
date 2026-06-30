@@ -28,12 +28,16 @@ class ReportController extends Controller
     public function profitLoss(Request $request)
     {
         $dateFrom = $request->get('date_from', now()->startOfMonth()->toDateString());
-        $dateTo = $request->get('date_to', now()->endOfMonth()->toDateString());
+        $dateTo   = $request->get('date_to',   now()->endOfMonth()->toDateString());
 
         $totalRevenue = Sale::whereBetween('sale_date', [$dateFrom, $dateTo])->sum('total_price');
-        $totalHpp = \App\Models\Sale::join('product_variants', 'sales.variant_id', '=', 'product_variants.id')
+
+        // HPP dihitung dari sale_details JOIN product_variants (kolom lama sudah dihapus dari sales)
+        $totalHpp = \App\Models\SaleDetail::join('sales', 'sale_details.sale_id', '=', 'sales.id')
+            ->join('product_variants', 'sale_details.variant_id', '=', 'product_variants.id')
             ->whereBetween('sales.sale_date', [$dateFrom, $dateTo])
-            ->sum(\DB::raw('product_variants.hpp * sales.quantity'));
+            ->sum(\DB::raw('product_variants.hpp * sale_details.quantity'));
+
         $grossProfit = $totalRevenue - $totalHpp;
 
         return view('pages.admin.reports.profit-loss', compact('totalRevenue', 'totalHpp', 'grossProfit', 'dateFrom', 'dateTo'));

@@ -1,4 +1,4 @@
-<div class="bg-brand-dark text-white shadow-xl w-[300px] flex-shrink-0 flex flex-col self-stretch">
+<div class="print:hidden bg-brand-dark/95 backdrop-blur-2xl text-white shadow-2xl border-r border-white/10 w-[300px] flex-shrink-0 flex flex-col self-stretch transition-all duration-300">
     <div class="p-md border-b border-white/10 flex flex-col gap-base">
         <x-navigation.sidebar-admin-header />
 
@@ -25,10 +25,6 @@
     </nav>
 
     <div class="mt-auto p-base border-t border-white/10 bg-black/20">
-        <a href="#" class="flex items-center gap-sm px-sm py-2 rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition-colors group">
-            <x-icon name="settings" class="text-[20px]" />
-            <span class="font-label-md text-label-md">Pengaturan</span>
-        </a>
         <form method="POST" action="{{ route('logout') }}">
             @csrf
             <button type="submit" class="flex items-center gap-sm px-sm py-2 rounded-lg text-error hover:bg-error/10 transition-colors w-full mt-xs">

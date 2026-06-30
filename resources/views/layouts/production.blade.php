@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title ?? 'Tim Produksi' }} - Kopi Miring</title>
     
-    {{-- Tailwind CSS --}}
-    <link rel="stylesheet" href="{{ asset('tailwind_compiled.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     
     {{-- Google Fonts --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -100,6 +99,26 @@
         {{-- Main Content --}}
         <main class="flex-1 overflow-y-auto">
             <div class="p-8">
+                @if (session('success'))
+                    <x-ui.alert variant="success" class="mb-md" dismissible>
+                        {{ session('success') }}
+                    </x-ui.alert>
+                @endif
+                @if (session('error'))
+                    <x-ui.alert variant="error" class="mb-md" dismissible>
+                        {{ session('error') }}
+                    </x-ui.alert>
+                @endif
+                @if ($errors->any())
+                    <x-ui.alert variant="error" title="Ada kesalahan" class="mb-md" dismissible>
+                        <ul class="list-disc pl-5">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </x-ui.alert>
+                @endif
+
                 {{ $slot }}
             </div>
         </main>

@@ -3,8 +3,13 @@
 ])
 
 <x-layout.guest :title="$title">
-    <div class="flex h-screen w-full overflow-hidden">
-        <aside class="w-[256px] h-full flex-shrink-0 flex flex-col bg-primary-container text-white shadow-xl">
+    <div class="flex h-screen w-full overflow-hidden relative z-0">
+        {{-- Mesh Gradient Background --}}
+        <div class="absolute inset-0 z-[-1] bg-[#fffcf9] pointer-events-none overflow-hidden">
+            <div class="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] bg-brand-accent/15 blur-[120px] rounded-full"></div>
+            <div class="absolute bottom-[-20%] right-[-10%] w-[60%] h-[60%] bg-brand-coral/10 blur-[120px] rounded-full"></div>
+        </div>
+        <aside class="w-[256px] h-full flex-shrink-0 flex flex-col bg-[#2A1301]/85 backdrop-blur-2xl text-white shadow-[10px_0_30px_rgba(0,0,0,0.1)] transition-all duration-300 border-r border-white/10 relative z-10">
             <div class="p-md border-b border-white/10">
                 <a href="{{ route('seller.dashboard') }}" class="flex items-center gap-sm">
                     <x-icon name="local_cafe" :filled="true" class="text-[28px] text-brand-accent" />
@@ -69,17 +74,35 @@
             </div>
         </aside>
 
-        <main class="flex-1 flex flex-col h-full bg-surface-bright overflow-hidden">
+        <main class="flex-1 flex flex-col h-full bg-transparent overflow-hidden animate-page-enter relative z-10">
             <header class="h-16 border-b border-outline-variant/30 flex items-center px-md justify-between bg-surface/50 backdrop-blur-sm">
                 <h1 class="font-headline-md text-headline-md text-primary">{{ $title ?? 'Dashboard' }}</h1>
                 <div class="flex items-center gap-sm">
-                    <button class="p-2 rounded-full hover:bg-surface-variant transition-colors text-on-surface-variant">
-                        <x-icon name="notifications" />
-                    </button>
+                    <x-navigation.notification-bell :href="route('seller.dashboard')" />
                 </div>
             </header>
 
             <div class="flex-1 overflow-auto p-md pb-24">
+                @if (session('success'))
+                    <x-ui.alert variant="success" class="mb-md" dismissible>
+                        {{ session('success') }}
+                    </x-ui.alert>
+                @endif
+                @if (session('error'))
+                    <x-ui.alert variant="error" class="mb-md" dismissible>
+                        {{ session('error') }}
+                    </x-ui.alert>
+                @endif
+                @if ($errors->any())
+                    <x-ui.alert variant="error" title="Ada kesalahan" class="mb-md" dismissible>
+                        <ul class="list-disc pl-5">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </x-ui.alert>
+                @endif
+
                 {{ $slot }}
             </div>
         </main>

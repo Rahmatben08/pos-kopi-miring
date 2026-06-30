@@ -44,7 +44,7 @@
 
                 <div class="flex flex-col gap-xs">
                     <span class="font-label-sm text-label-sm text-white/50 px-sm mb-xs uppercase tracking-widest">Keuangan</span>
-                    <a href="{{ route('manager.dashboard') }}" class="flex items-center gap-sm px-sm py-2 rounded-r-lg transition-colors text-white/70 hover:text-white hover:bg-white/5 border-l-4 border-transparent">
+                    <a href="{{ route('manager.reports.financial') }}" class="flex items-center gap-sm px-sm py-2 rounded-r-lg transition-colors {{ request()->routeIs('manager.reports.financial') ? 'bg-brand-accent/15 text-brand-accent border-l-4 border-brand-accent' : 'text-white/70 hover:text-white hover:bg-white/5 border-l-4 border-transparent' }}">
                         <span class="material-symbols-outlined text-[20px]" style="font-family: 'Material Symbols Outlined';">monitoring</span>
                         <span class="font-label-md text-label-md">Laporan Keuangan</span>
                     </a>
@@ -52,7 +52,7 @@
 
                 <div class="flex flex-col gap-xs">
                     <span class="font-label-sm text-label-sm text-white/50 px-sm mb-xs uppercase tracking-widest">Penjualan</span>
-                    <a href="{{ route('manager.dashboard') }}" class="flex items-center gap-sm px-sm py-2 rounded-r-lg transition-colors text-white/70 hover:text-white hover:bg-white/5 border-l-4 border-transparent">
+                    <a href="{{ route('manager.reports.sellers') }}" class="flex items-center gap-sm px-sm py-2 rounded-r-lg transition-colors {{ request()->routeIs('manager.reports.sellers') ? 'bg-brand-accent/15 text-brand-accent border-l-4 border-brand-accent' : 'text-white/70 hover:text-white hover:bg-white/5 border-l-4 border-transparent' }}">
                         <span class="material-symbols-outlined text-[20px]" style="font-family: 'Material Symbols Outlined';">trending_up</span>
                         <span class="font-label-md text-label-md">Performa Seller</span>
                     </a>
@@ -60,7 +60,7 @@
 
                 <div class="flex flex-col gap-xs pb-md">
                     <span class="font-label-sm text-label-sm text-white/50 px-sm mb-xs uppercase tracking-widest">Sistem</span>
-                    <a href="{{ route('manager.dashboard') }}" class="flex items-center gap-sm px-sm py-2 rounded-r-lg transition-colors text-white/70 hover:text-white hover:bg-white/5 border-l-4 border-transparent">
+                    <a href="{{ route('manager.audit-log') }}" class="flex items-center gap-sm px-sm py-2 rounded-r-lg transition-colors {{ request()->routeIs('manager.audit-log') ? 'bg-brand-accent/15 text-brand-accent border-l-4 border-brand-accent' : 'text-white/70 hover:text-white hover:bg-white/5 border-l-4 border-transparent' }}">
                         <span class="material-symbols-outlined text-[20px]" style="font-family: 'Material Symbols Outlined';">history</span>
                         <span class="font-label-md text-label-md">Audit Log</span>
                     </a>
@@ -68,7 +68,7 @@
             </nav>
 
             <div class="mt-auto p-base border-t border-white/10 bg-black/20">
-                <a href="#" class="flex items-center gap-sm px-sm py-2 rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition-colors group">
+                <a href="#" onclick="alert('Fitur Pengaturan sedang dalam tahap pengembangan.')" class="flex items-center gap-sm px-sm py-2 rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition-colors group">
                     <span class="material-symbols-outlined text-[20px]" style="font-family: 'Material Symbols Outlined';">settings</span>
                     <span class="font-label-md text-label-md">Pengaturan</span>
                 </a>
@@ -89,13 +89,31 @@
                     <button class="p-2 rounded-full hover:bg-surface-variant transition-colors text-on-surface-variant">
                         <span class="material-symbols-outlined" style="font-family: 'Material Symbols Outlined';">search</span>
                     </button>
-                    <button class="p-2 rounded-full hover:bg-surface-variant transition-colors text-on-surface-variant">
-                        <span class="material-symbols-outlined" style="font-family: 'Material Symbols Outlined';">help</span>
-                    </button>
+                    <x-navigation.notification-bell :href="route('admin.notifications.index')" />
                 </div>
             </header>
 
             <div class="flex-1 overflow-auto p-md">
+                @if (session('success'))
+                    <x-ui.alert variant="success" class="mb-md" dismissible>
+                        {{ session('success') }}
+                    </x-ui.alert>
+                @endif
+                @if (session('error'))
+                    <x-ui.alert variant="error" class="mb-md" dismissible>
+                        {{ session('error') }}
+                    </x-ui.alert>
+                @endif
+                @if ($errors->any())
+                    <x-ui.alert variant="error" title="Ada kesalahan" class="mb-md" dismissible>
+                        <ul class="list-disc pl-5">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </x-ui.alert>
+                @endif
+
                 {{ $slot }}
             </div>
         </main>

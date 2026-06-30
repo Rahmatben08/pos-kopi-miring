@@ -51,6 +51,7 @@
                         <th class="py-4 px-6 font-semibold">Jatuh Tempo</th>
                         <th class="py-4 px-6 font-semibold">Dibayar</th>
                         <th class="py-4 px-6 font-semibold text-center">Status</th>
+                        <th class="py-4 px-6 font-semibold text-center">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="font-body-sm text-body-sm divide-y divide-outline-variant/30">
@@ -77,10 +78,17 @@
                                     </span>
                                 @endif
                             </td>
+                            <td class="py-4 px-6 text-center">
+                                @if($payment->status->value !== 'paid')
+                                    <a href="{{ route('seller.payments.edit', $payment) }}" class="inline-flex items-center px-3 py-1.5 rounded bg-primary text-white text-xs hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm">
+                                        Bayar / Upload
+                                    </a>
+                                @endif
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="px-4 py-12 text-center">
+                            <td colspan="5" class="px-4 py-12 text-center">
                                 <span class="material-symbols-outlined text-outline text-5xl mb-4 block">receipt_long</span>
                                 <p class="font-body-sm text-body-sm text-on-surface-variant">Tidak ada tagihan.</p>
                             </td>

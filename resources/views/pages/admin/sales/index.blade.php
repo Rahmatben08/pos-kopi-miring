@@ -58,14 +58,18 @@
                                 </div>
                             </td>
                             <td class="py-4 px-6">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 bg-surface-variant rounded flex items-center justify-center text-secondary">
-                                        <span class="material-symbols-outlined text-[20px]">coffee</span>
+                                <div class="flex flex-col gap-1">
+                                    @foreach($sale->details as $detail)
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-6 h-6 bg-surface-variant rounded flex items-center justify-center text-secondary">
+                                            <span class="material-symbols-outlined text-[12px]">coffee</span>
+                                        </div>
+                                        <span class="font-medium text-primary text-sm">{{ $detail->variant->product->name ?? '-' }} {{ $detail->variant->weight_grams ?? '' }}g &times; {{ $detail->quantity }}</span>
                                     </div>
-                                    <span class="font-medium text-primary">{{ $sale->variant->product->name ?? '-' }} {{ $sale->variant->weight_grams ?? '' }}g</span>
+                                    @endforeach
                                 </div>
                             </td>
-                            <td class="py-4 px-6 text-right">{{ $sale->quantity }}</td>
+                            <td class="py-4 px-6 text-right">{{ $sale->details->sum('quantity') }}</td>
                             <td class="py-4 px-6 text-right font-medium text-primary">Rp {{ number_format($sale->total_price, 0, ',', '.') }}</td>
                             <td class="py-4 px-6 text-center">
                                 @php

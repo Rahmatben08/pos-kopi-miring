@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
-use App\Providers\RouteServiceProvider;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -29,7 +28,8 @@ class AuthenticatedSessionController extends Controller
             $user->isAdmin() => route('admin.dashboard'),
             $user->isManager() => route('manager.dashboard'),
             $user->isSeller() => route('seller.dashboard'),
-            default => RouteServiceProvider::HOME,
+            $user->isProduksi() => route('production.dashboard'),
+            default => route('home'),
         };
 
         return redirect($redirect);

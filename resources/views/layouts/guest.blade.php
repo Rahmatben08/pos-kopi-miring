@@ -27,6 +27,40 @@
             text-rendering: optimizeLegibility !important;
             font-feature-settings: 'liga' !important;
         }
+
+        /* Print Styles Fallback */
+        @media print {
+            .print\:hidden {
+                display: none !important;
+            }
+            .print\:p-0 {
+                padding: 0 !important;
+            }
+            .print\:bg-white {
+                background-color: #ffffff !important;
+            }
+            .print\:overflow-visible {
+                overflow: visible !important;
+            }
+            
+            body, html, main {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                height: auto !important;
+                min-height: auto !important;
+            }
+            
+            .h-screen { height: auto !important; min-height: auto !important; }
+            .overflow-hidden { overflow: visible !important; }
+            .w-\[300px\] { display: none !important; }
+            
+            * {
+                box-shadow: none !important;
+            }
+
+            table { page-break-inside: auto; }
+            tr { page-break-inside: avoid; page-break-after: auto; }
+        }
     </style>
 </head>
 <body class="bg-surface text-on-surface font-body-md antialiased min-h-screen">

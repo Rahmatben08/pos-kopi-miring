@@ -15,13 +15,24 @@
         <div class="flex items-center gap-md">
             <div>
                 <h2 class="font-headline-md text-headline-md text-primary mb-2">Live Sales Command</h2>
-                <p class="font-body-sm text-on-surface-variant">{{ now()->format('d M Y') }}</p>
+                <p class="font-body-sm text-on-surface-variant">{{ \Carbon\Carbon::parse($dateFrom)->format('d M Y') }} - {{ \Carbon\Carbon::parse($dateTo)->format('d M Y') }}</p>
             </div>
             <div class="flex items-center gap-xs bg-surface-container px-3 py-1 rounded-full border border-outline-variant">
                 <div class="w-2 h-2 rounded-full bg-green-500 pulse-green"></div>
                 <span class="font-label-sm text-label-sm text-primary">Live</span>
             </div>
         </div>
+        <form action="{{ route('manager.live-tracking') }}" method="GET" class="flex gap-4 items-center bg-white p-2 rounded-2xl shadow-sm border border-outline-variant/30">
+            <div class="flex items-center px-4">
+                <span class="material-symbols-outlined text-outline mr-2 text-sm">calendar_month</span>
+                <input type="date" name="date_from" value="{{ $dateFrom }}" class="bg-transparent border-none text-primary font-label-md text-label-md focus:ring-0 p-0 text-sm">
+                <span class="mx-2 text-outline-variant">-</span>
+                <input type="date" name="date_to" value="{{ $dateTo }}" class="bg-transparent border-none text-primary font-label-md text-label-md focus:ring-0 p-0 text-sm">
+            </div>
+            <button type="submit" class="bg-primary text-white px-4 py-2 rounded-xl font-label-md text-label-md hover:bg-primary-container transition-colors">
+                Filter
+            </button>
+        </form>
     </div>
 
     {{-- Metrics Row --}}
@@ -54,7 +65,9 @@
                     </div>
                     <div class="flex-1 min-w-0">
                         <p class="font-label-md text-label-md text-primary truncate">{{ $sale->seller->name }}</p>
-                        <p class="font-body-sm text-body-sm text-on-surface-variant truncate">{{ $sale->variant->product->name ?? '-' }} • {{ $sale->variant->weight_grams }}g</p>
+                        <p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+                            {{ $sale->details->count() }} macam item (Total: {{ $sale->details->sum('quantity') }} qty)
+                        </p>
                     </div>
                     <div class="text-right shrink-0">
                         <p class="font-label-sm text-label-sm text-accent font-bold">+Rp {{ number_format($sale->total_price, 0, ',', '.') }}</p>
@@ -69,4 +82,4 @@
             @endforelse
         </div>
     </div>
-</x-layout.admin>
+</x-layout.manager>

@@ -16,32 +16,53 @@
                     {{-- Tanggal Sangrai --}}
                     <div>
                         <label class="block text-label-sm font-label-md text-primary mb-2">Tanggal Sangrai</label>
-                        <input type="date" name="roasting_date" value="{{ now()->format('Y-m-d') }}" class="w-full bg-transparent border border-outline-variant rounded-lg py-2 px-3 text-body-sm font-body-sm focus:border-primary focus:ring-1 focus:ring-primary" required/>
+                        <input type="date" name="production_date" value="{{ now()->format('Y-m-d') }}" class="w-full bg-transparent border border-outline-variant rounded-lg py-2 px-3 text-body-sm font-body-sm focus:border-primary focus:ring-1 focus:ring-primary" required/>
                     </div>
                 </div>
 
-                {{-- Nama Produk --}}
-                <div>
-                    <label class="block text-label-sm font-label-md text-primary mb-2">Nama Produk / Jenis Kopi</label>
-                    <select name="product_id" class="w-full bg-transparent border border-outline-variant rounded-lg py-2 px-3 text-body-sm font-body-sm focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer" required>
-                        <option value="">Pilih produk...</option>
-                        @foreach($products as $product)
-                            <option value="{{ $product->id }}">{{ $product->name }}</option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
-                    {{-- Berat Green Bean --}}
-                    <div>
-                        <label class="block text-label-sm font-label-md text-primary mb-2">Berat Green Bean (Bahan Baku) (kg)</label>
-                        <input type="number" name="green_bean_weight" min="1" max="500" class="w-full bg-transparent border border-outline-variant rounded-lg py-2 px-3 text-body-sm font-body-sm focus:border-primary focus:ring-1 focus:ring-primary" required/>
+                <div x-data="{
+                    items: [{ variant_id: '', quantity: 1 }],
+                    addItem() { this.items.push({ variant_id: '', quantity: 1 }); },
+                    removeItem(index) { if(this.items.length > 1) this.items.splice(index, 1); }
+                }">
+                    <div class="flex justify-between items-center mb-sm">
+                        <label class="block text-label-sm font-label-md text-primary">Varian Produk & Estimasi Output (Kemasan)</label>
+                        <button type="button" @click="addItem" class="text-sm text-primary font-medium flex items-center gap-1">
+                            <span class="material-symbols-outlined text-sm">add</span> Tambah Item
+                        </button>
                     </div>
                     
-                    {{-- Estimasi Target Output --}}
+                    <template x-for="(item, index) in items" :key="index">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-sm mb-sm p-3 bg-surface-container-low rounded-lg border border-outline-variant/30 relative">
+                            <div class="md:col-span-7">
+                                <select x-bind:name="`items[${index}][variant_id]`" x-model="item.variant_id" class="w-full bg-white border border-outline-variant rounded-lg py-2 px-3 text-body-sm font-body-sm focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer" required>
+                                    <option value="">Pilih varian...</option>
+                                    @foreach($products as $product)
+                                        <optgroup label="{{ $product->name }}">
+                                            @foreach($product->variants as $variant)
+                                                <option value="{{ $variant->id }}">{{ $product->name }} - {{ $variant->weight_grams }}g</option>
+                                            @endforeach
+                                        </optgroup>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="md:col-span-4">
+                                <input type="number" x-bind:name="`items[${index}][quantity]`" x-model="item.quantity" min="1" placeholder="Estimasi kemasan" class="w-full bg-white border border-outline-variant rounded-lg py-2 px-3 text-body-sm font-body-sm focus:border-primary focus:ring-1 focus:ring-primary" required/>
+                            </div>
+                            <div class="md:col-span-1 flex items-center justify-end">
+                                <button type="button" @click="removeItem(index)" class="p-1 text-error hover:bg-error-container rounded transition-colors" x-show="items.length > 1">
+                                    <span class="material-symbols-outlined text-lg">close</span>
+                                </button>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-md mt-6">
+                    {{-- Berat Green Bean --}}
                     <div>
-                        <label class="block text-label-sm font-label-md text-primary mb-2">Estimasi Roasted Output (Target) (kg)</label>
-                        <input type="number" name="estimated_output" min="1" max="500" class="w-full bg-transparent border border-outline-variant rounded-lg py-2 px-3 text-body-sm font-body-sm focus:border-primary focus:ring-1 focus:ring-primary" required/>
+                        <label class="block text-label-sm font-label-md text-primary mb-2">Berat Green Bean Total (Bahan Baku) (kg)</label>
+                        <input type="number" name="green_bean_weight" min="1" max="500" class="w-full bg-transparent border border-outline-variant rounded-lg py-2 px-3 text-body-sm font-body-sm focus:border-primary focus:ring-1 focus:ring-primary" required/>
                     </div>
                 </div>
 

@@ -7,15 +7,20 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Sale extends Model
 {
+    use \App\Traits\Auditable;
+
     protected $fillable = [
         'seller_id',
-        'variant_id',
-        'quantity',
         'total_price',
         'sale_date',
         'notes',
         'status',
     ];
+
+    public function details()
+    {
+        return $this->hasMany(SaleDetail::class);
+    }
 
     protected $casts = [
         'sale_date' => 'date',

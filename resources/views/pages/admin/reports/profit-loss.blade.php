@@ -33,11 +33,11 @@
             <p class="font-body-sm text-body-sm text-on-surface-variant">Periode {{ \Carbon\Carbon::parse($dateFrom)->format('d M') }} - {{ \Carbon\Carbon::parse($dateTo)->format('d M Y') }}</p>
         </div>
         <div class="flex gap-3">
-            <button class="flex items-center gap-2 px-4 py-2 border border-primary-container text-primary-container rounded-lg font-label-md text-label-md hover:bg-surface-container transition-colors">
+            <button onclick="window.print()" class="flex items-center gap-2 px-4 py-2 border border-primary-container text-primary-container rounded-lg font-label-md text-label-md hover:bg-surface-container transition-colors">
                 <span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
-                Download PDF
+                Cetak PDF
             </button>
-            <button class="flex items-center gap-2 px-4 py-2 border border-primary-container text-primary-container rounded-lg font-label-md text-label-md hover:bg-surface-container transition-colors">
+            <button onclick="alert('Fitur Export Excel akan segera hadir.')" class="flex items-center gap-2 px-4 py-2 border border-primary-container text-primary-container rounded-lg font-label-md text-label-md hover:bg-surface-container transition-colors">
                 <span class="material-symbols-outlined text-[18px]">table_chart</span>
                 Export Excel
             </button>

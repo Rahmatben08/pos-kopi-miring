@@ -58,6 +58,14 @@ class DatabaseSeeder extends Seeder
             'status' => 'active',
         ]);
 
+        $produksi = User::create([
+            'name' => 'Tim Produksi',
+            'email' => 'produksi@kopimiring.id',
+            'password' => Hash::make('password'),
+            'role' => 'produksi',
+            'status' => 'active',
+        ]);
+
         SellerProfile::create([
             'user_id' => $seller->id,
             'store_name' => 'Toko Kopi Nusantara',
@@ -193,8 +201,22 @@ class DatabaseSeeder extends Seeder
             ['seller_id' => $seller2->id, 'variant_id' => $arabikaGayo->variants()->where('weight_grams', 100)->first()->id, 'quantity' => 20, 'total_price' => 1100000, 'sale_date' => now()->subDays(2), 'status' => 'recorded', 'created_at' => now()->subDays(2), 'updated_at' => now()->subDays(2)],
         ];
 
-        foreach ($sales as $sale) {
-            Sale::create($sale);
+        foreach ($sales as $saleData) {
+            $sale = Sale::create([
+                'seller_id' => $saleData['seller_id'],
+                'total_price' => $saleData['total_price'],
+                'sale_date' => $saleData['sale_date'],
+                'status' => $saleData['status'],
+                'created_at' => $saleData['created_at'],
+                'updated_at' => $saleData['updated_at'],
+            ]);
+
+            \App\Models\SaleDetail::create([
+                'sale_id' => $sale->id,
+                'variant_id' => $saleData['variant_id'],
+                'quantity' => $saleData['quantity'],
+                'subtotal' => $saleData['total_price'],
+            ]);
         }
 
         ProductReturn::create([

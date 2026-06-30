@@ -17,7 +17,7 @@
         <div class="bg-surface-container-lowest rounded-xl p-md ambient-shadow ambient-shadow-hover flex flex-col justify-between h-32 border border-outline-variant/30">
             <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total Omzet MTD</span>
             <div class="mt-auto">
-                <span class="font-headline-sm text-headline-sm text-primary-container block">Rp {{ number_format($stats['total_revenue'] / 1000, 0) }}k</span>
+                <span class="font-headline-sm text-headline-sm text-primary-container block">Rp {{ number_format($stats['total_revenue'], 0, ',', '.') }}</span>
                 <span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-1">
                     <span class="material-symbols-outlined text-sm">trending_up</span> +12%
                 </span>
@@ -26,7 +26,7 @@
         <div class="bg-surface-container-lowest rounded-xl p-md ambient-shadow ambient-shadow-hover flex flex-col justify-between h-32 border border-outline-variant/30">
             <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Laba Bersih Est.</span>
             <div class="mt-auto">
-                <span class="font-headline-sm text-headline-sm text-primary block">Rp {{ number_format($stats['monthly_revenue'] / 1000, 0) }}k</span>
+                <span class="font-headline-sm text-headline-sm text-primary block">Rp {{ number_format($stats['monthly_revenue'], 0, ',', '.') }}</span>
                 <span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-1">
                     <span class="material-symbols-outlined text-sm">check_circle</span> On Target
                 </span>
@@ -47,7 +47,7 @@
         <div class="bg-surface-container-lowest rounded-xl p-md ambient-shadow ambient-shadow-hover flex flex-col justify-between h-32 border border-outline-variant/30">
             <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Revenue Bulan Ini</span>
             <div class="mt-auto">
-                <span class="font-headline-sm text-headline-sm text-accent block">Rp {{ number_format($stats['monthly_revenue'] / 1000, 0) }}k</span>
+                <span class="font-headline-sm text-headline-sm text-accent block">Rp {{ number_format($stats['monthly_revenue'], 0, ',', '.') }}</span>
             </div>
         </div>
     </section>
@@ -72,10 +72,10 @@
                         </div>
                         <div class="flex-1">
                             <h4 class="font-label-md text-label-md text-primary">{{ $seller->name }}</h4>
-                            <p class="font-body-sm text-body-sm text-on-surface-variant">{{ $seller->sales_count }} transaksi</p>
+                            <p class="font-body-sm text-body-sm text-on-surface-variant">{{ $seller->total_sales_quantity ?? 0 }} pcs terjual (Rp {{ number_format($seller->total_sales_revenue ?? 0, 0, ',', '.') }})</p>
                         </div>
                         <div class="w-24 h-2 bg-surface-variant rounded-full overflow-hidden">
-                            <div class="h-full bg-accent" style="width: {{ min(100, ($seller->sales_count / max(1, $topSellers->first()->sales_count)) * 100) }}%;"></div>
+                            <div class="h-full bg-accent" style="width: {{ min(100, (($seller->total_sales_revenue ?? 0) / max(1, $topSellers->first()->total_sales_revenue ?? 1)) * 100) }}%;"></div>
                         </div>
                     </div>
                     @if (!$loop->last)
@@ -102,7 +102,7 @@
                             </div>
                             <div>
                                 <p class="font-label-md text-label-md text-primary">{{ $sale->seller->name }}</p>
-                                <p class="font-body-sm text-body-sm text-on-surface-variant">{{ $sale->variant->product->name ?? '-' }}</p>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant">{{ $sale->details->count() }} macam item</p>
                             </div>
                         </div>
                         <div class="text-right">
@@ -116,4 +116,4 @@
             </div>
         </div>
     </section>
-</x-layout.admin>
+</x-layout.manager>

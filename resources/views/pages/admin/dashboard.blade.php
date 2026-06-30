@@ -18,7 +18,7 @@
                             <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">10m ago</p>
                         </div>
                     </div>
-                    <button class="bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md py-2 px-md rounded-lg transition-colors self-start">Tangani</button>
+                    <a href="{{ route('admin.sales.index') }}" class="bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md py-2 px-md rounded-lg transition-colors self-start text-center inline-block">Tangani</a>
                 </div>
 
                 {{-- Alert Card 2 --}}
@@ -30,7 +30,7 @@
                             <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">45m ago</p>
                         </div>
                     </div>
-                    <button class="bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md py-2 px-md rounded-lg transition-colors self-start">Tangani</button>
+                    <a href="{{ route('admin.returns.index') }}" class="bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md py-2 px-md rounded-lg transition-colors self-start text-center inline-block">Tangani</a>
                 </div>
 
                 {{-- Alert Card 3 --}}
@@ -42,7 +42,7 @@
                             <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">2h ago</p>
                         </div>
                     </div>
-                    <button class="bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md py-2 px-md rounded-lg transition-colors self-start">Tangani</button>
+                    <a href="{{ route('admin.production.batch') }}" class="bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md py-2 px-md rounded-lg transition-colors self-start text-center inline-block">Tangani</a>
                 </div>
             </div>
         </section>
@@ -98,7 +98,7 @@
                                         <x-icon name="shopping_bag" class="text-[20px] text-brand-gold" />
                                     </div>
                                     <div>
-                                        <p class="font-label-md text-label-md">{{ $sale->variant->product->name ?? 'Produk' }}</p>
+                                        <p class="font-label-md text-label-md">{{ $sale->details->count() }} Item ({{ $sale->details->sum('quantity') }} qty)</p>
                                         <p class="font-body-sm text-body-sm text-on-surface-variant">{{ $sale->seller->name }}</p>
                                     </div>
                                 </div>

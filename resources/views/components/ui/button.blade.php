@@ -6,6 +6,15 @@
 ])
 
 @php
+$actualTag = $tag;
+if ($tag === 'a' && !isset($attributes['href']) && $type) {
+    $actualTag = 'button';
+} elseif ($tag === 'button' && isset($attributes['href'])) {
+    $actualTag = 'a';
+} elseif ($tag === 'a' && !isset($attributes['href'])) {
+    $actualTag = 'button';
+}
+
 $classes = match ($variant) {
     'primary' => 'bg-brand-accent text-white hover:bg-brand-accent/90 shadow-level-1',
     'secondary' => 'bg-surface-container-high text-on-surface hover:bg-surface-container-highest',
@@ -24,11 +33,11 @@ $sizeClasses = match ($size) {
 };
 @endphp
 
-<{{ $tag }}
+<{{ $actualTag }}
     {{ $attributes->merge([
         'type' => $type,
-        'class' => "inline-flex items-center justify-center gap-2 font-label-md rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-brand-accent/50 {$classes} {$sizeClasses}"
+        'class' => "inline-flex items-center justify-center gap-2 font-label-md rounded-lg transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-brand-accent/50 {$classes} {$sizeClasses}"
     ]) }}
 >
     {{ $slot }}
-</{{ $tag }}>
+</{{ $actualTag }}>

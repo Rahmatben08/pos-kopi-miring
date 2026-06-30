@@ -10,5 +10,6 @@ Route::middleware(['auth', 'role:produksi'])->prefix('production')->name('produc
     Route::get('/batch', [BatchController::class, 'index'])->name('batch');
     Route::get('/batch/create', [BatchController::class, 'create'])->name('batch.create');
     Route::post('/batch', [BatchController::class, 'store'])->name('batch.store');
+    Route::post('/batch/{batch}/complete', [BatchController::class, 'complete'])->name('batch.complete');
     Route::get('/replacement', [ReplacementController::class, 'index'])->name('replacement');
 });

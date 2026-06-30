@@ -24,6 +24,8 @@ use App\View\Components\Navigation\SidebarSellerItem;
 use App\View\Components\Navigation\BottomNavItem;
 use App\View\Components\Icons\Icon;
 use App\View\Components\Ui\Card as UiCard;
+use Illuminate\Auth\Middleware\RedirectIfAuthenticated;
+use Illuminate\Http\Request;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -34,6 +36,11 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        \App\Models\Sale::observe(\App\Observers\SaleObserver::class);
+        \App\Models\Order::observe(\App\Observers\OrderObserver::class);
+        \App\Models\ProductReturn::observe(\App\Observers\ProductReturnObserver::class);
+        \App\Models\Payment::observe(\App\Observers\PaymentObserver::class);
+
         Blade::component('layout.guest', GuestLayout::class);
         Blade::component('layout.public', PublicLayout::class);
         Blade::component('layout.admin', AdminLayout::class);
@@ -57,5 +64,22 @@ class AppServiceProvider extends ServiceProvider
 
         Blade::component('icon', Icon::class);
         Blade::component('card', \App\View\Components\Card::class);
+
+        RedirectIfAuthenticated::redirectUsing(function (Request $request) {
+            $user = $request->user();
+
+            if (!$user) {
+                return route('home');
+            }
+
+            return match (true) {
+                $user->isSuperAdmin() => route('admin.dashboard'),
+                $user->isAdmin() => route('admin.dashboard'),
+                $user->isManager() => route('manager.dashboard'),
+                $user->isSeller() => route('seller.dashboard'),
+                $user->isProduksi() => route('production.dashboard'),
+                default => route('home'),
+            };
+        });
     }
 }

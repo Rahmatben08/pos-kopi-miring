@@ -11,12 +11,19 @@ return new class extends Migration
         Schema::create('sales', function (Blueprint $table) {
             $table->id();
             $table->foreignId('seller_id')->constrained('users')->cascadeOnDelete();
-            $table->foreignId('variant_id')->constrained('product_variants')->cascadeOnDelete();
-            $table->unsignedInteger('quantity');
-            $table->decimal('total_price', 12, 2);
+            $table->decimal('total_price', 12, 2)->default(0);
             $table->date('sale_date');
             $table->text('notes')->nullable();
             $table->enum('status', ['recorded', 'paid', 'cancelled'])->default('recorded');
+            $table->timestamps();
+        });
+
+        Schema::create('sale_details', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('sale_id')->constrained('sales')->cascadeOnDelete();
+            $table->foreignId('variant_id')->constrained('product_variants')->cascadeOnDelete();
+            $table->unsignedInteger('quantity');
+            $table->decimal('subtotal', 12, 2);
             $table->timestamps();
         });
 
@@ -45,6 +52,7 @@ return new class extends Migration
     {
         Schema::dropIfExists('payments');
         Schema::dropIfExists('returns');
+        Schema::dropIfExists('sale_details');
         Schema::dropIfExists('sales');
     }
 };

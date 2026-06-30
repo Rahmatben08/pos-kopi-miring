@@ -21,7 +21,6 @@ class LoginRequest extends FormRequest
         return [
             'email' => ['required', 'string', 'email'],
             'password' => ['required', 'string'],
-            'role' => ['required', 'string'],
         ];
     }
 
@@ -29,9 +28,7 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        $user = \App\Models\User::where('email', $this->email)
-            ->where('role', $this->role)
-            ->first();
+        $user = \App\Models\User::where('email', $this->email)->first();
 
         if (! $user || ! Auth::attempt(['email' => $this->email, 'password' => $this->password])) {
             RateLimiter::hit($this->throttleKey());

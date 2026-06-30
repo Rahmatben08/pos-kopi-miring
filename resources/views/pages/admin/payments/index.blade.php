@@ -15,29 +15,27 @@
                 <h1 class="font-headline-md text-headline-md text-primary mb-2">Laporan Keuangan</h1>
                 <p class="font-body-md text-body-md text-on-surface-variant max-w-xl">Pantau kesehatan finansial dan performa distribusi</p>
             </div>
-            <div class="flex flex-col sm:flex-row gap-4 items-center bg-white p-2 rounded-2xl shadow-level-1">
+            <form action="{{ route('admin.payments.index') }}" method="GET" class="print:hidden flex flex-col sm:flex-row gap-4 items-center bg-white p-2 rounded-2xl shadow-level-1">
                 <div class="flex items-center px-4 py-2 border-r border-outline-variant/30">
                     <span class="material-symbols-outlined text-outline mr-2 text-sm">calendar_month</span>
-                    <select class="bg-transparent border-none text-primary font-label-md text-label-md focus:ring-0 p-0 pr-6 cursor-pointer">
-                        <option>{{ now()->translatedFormat('F Y') }}</option>
-                        <option>{{ now()->subMonth()->translatedFormat('F Y') }}</option>
-                        <option>{{ now()->subMonths(2)->translatedFormat('F Y') }}</option>
-                    </select>
+                    <input type="date" name="date_from" value="{{ request('date_from', now()->startOfMonth()->format('Y-m-d')) }}" class="bg-transparent border-none text-primary font-label-md text-label-md focus:ring-0 p-0 text-sm">
+                    <span class="mx-2 text-outline-variant">-</span>
+                    <input type="date" name="date_to" value="{{ request('date_to', now()->endOfMonth()->format('Y-m-d')) }}" class="bg-transparent border-none text-primary font-label-md text-label-md focus:ring-0 p-0 text-sm">
                 </div>
-                <button class="bg-accent text-white px-6 py-2.5 rounded-xl font-label-md text-label-md shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all w-full sm:w-auto">
+                <button type="submit" class="bg-accent text-white px-6 py-2.5 rounded-xl font-label-md text-label-md shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all w-full sm:w-auto">
                     Generate Laporan
                 </button>
-            </div>
+            </form>
         </div>
 
         {{-- Actions Row --}}
-        <div class="flex justify-end gap-4 mb-8">
-            <button class="border border-primary text-primary px-4 py-2 rounded-xl font-label-md text-label-md hover:bg-primary hover:text-white transition-colors flex items-center gap-2">
-                <span class="material-symbols-outlined text-sm">picture_as_pdf</span> Export PDF Laporan
+        <div class="print:hidden flex justify-end gap-4 mb-8">
+            <button onclick="window.print()" class="border border-primary text-primary px-4 py-2 rounded-xl font-label-md text-label-md hover:bg-primary hover:text-white transition-colors flex items-center gap-2">
+                <span class="material-symbols-outlined text-sm">picture_as_pdf</span> Cetak PDF
             </button>
-            <button class="bg-accent text-white px-4 py-2 rounded-xl font-label-md text-label-md shadow-sm hover:shadow-md transition-all flex items-center gap-2">
+            <a href="{{ route('admin.payments.export', ['date_from' => request('date_from', now()->startOfMonth()->format('Y-m-d')), 'date_to' => request('date_to', now()->endOfMonth()->format('Y-m-d'))]) }}" class="bg-accent text-white px-4 py-2 rounded-xl font-label-md text-label-md shadow-sm hover:shadow-md transition-all flex items-center gap-2">
                 <span class="material-symbols-outlined text-sm">table_view</span> Export Excel
-            </button>
+            </a>
         </div>
 
         {{-- Summary Cards --}}
@@ -122,7 +120,9 @@
                             <th class="py-4 px-6 font-semibold">Tagihan</th>
                             <th class="py-4 px-6 font-semibold">Status</th>
                             <th class="py-4 px-6 font-semibold hidden sm:table-cell">Tanggal Lunas</th>
-                            <th class="py-4 px-6 font-semibold hidden md:table-cell">Metode</th>
+                            <th class="py-4 px-6 font-semibold hidden md:table-cell">Rekening Bank</th>
+                            <th class="py-4 px-6 font-semibold hidden lg:table-cell">Bukti Transfer</th>
+                            <th class="py-4 px-6 font-semibold">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="text-sm">
@@ -147,8 +147,35 @@
                                 <td class="py-4 px-6 hidden sm:table-cell">
                                     {{ $payment->paid_at?->format('d M Y') ?? '-' }}
                                 </td>
-                                <td class="py-4 px-6 hidden md:table-cell">
-                                    {{ $payment->payment_method ?? 'Transfer Bank' }}
+                                <td class="py-4 px-6 hidden md:table-cell text-on-surface-variant text-xs">
+                                    @if($payment->bank_name)
+                                        {{ $payment->bank_name }}<br>{{ $payment->account_number }}
+                                    @else
+                                        -
+                                    @endif
+                                </td>
+                                <td class="py-4 px-6 hidden lg:table-cell">
+                                    @if($payment->proof_path)
+                                        <a href="{{ asset('storage/' . $payment->proof_path) }}" target="_blank" class="text-accent hover:underline flex items-center gap-1 text-xs">
+                                            <span class="material-symbols-outlined text-sm">image</span> Lihat
+                                        </a>
+                                    @else
+                                        -
+                                    @endif
+                                </td>
+                                <td class="py-4 px-6">
+                                    @if($payment->status->value !== 'paid' && $payment->proof_path)
+                                        <form action="{{ route('admin.payments.approve', $payment) }}" method="POST" class="m-0">
+                                            @csrf
+                                            <button type="submit" class="px-3 py-1.5 rounded bg-success text-white text-xs hover:bg-green-700 transition-colors shadow-sm flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-[14px]">verified</span> Verifikasi
+                                            </button>
+                                        </form>
+                                    @elseif($payment->status->value === 'paid')
+                                        <span class="text-success text-xs font-medium"><span class="material-symbols-outlined text-[14px] align-middle mr-1">check_circle</span>Lunas</span>
+                                    @else
+                                        <span class="text-outline text-xs italic">Menunggu Bukti</span>
+                                    @endif
                                 </td>
                             </tr>
                         @empty

@@ -36,8 +36,20 @@ class SaleController extends Controller
 
     public function approve(Request $request, Sale $sale)
     {
-        $sale->update(['status' => 'paid']);
+        if ($sale->status->value === 'paid') {
+            return back()->with('error', 'Penjualan ini sudah diverifikasi.');
+        }
 
-        return redirect()->route('admin.sales.index')->with('success', 'Penjayaran berhasil diverifikasi.');
+        $action = $request->input('action', 'approve');
+
+        if ($action === 'reject') {
+            $sale->update(['status' => 'rejected']);
+            return redirect()->route('admin.sales.index')
+                ->with('success', 'Penjualan berhasil ditolak.');
+        }
+
+        $sale->update(['status' => 'paid']);
+        return redirect()->route('admin.sales.index')
+            ->with('success', 'Penjualan berhasil diverifikasi.');
     }
 }

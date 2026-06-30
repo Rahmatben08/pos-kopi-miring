@@ -64,7 +64,10 @@
                 <p class="font-body-sm text-body-sm text-on-surface-variant mb-2">Total Pembayaran Masuk</p>
                 <p class="font-headline-md text-headline-md text-success">Rp {{ number_format($totalPayments, 0, ',', '.') }}</p>
                 <div class="mt-4 pt-4 border-t border-outline-variant/30">
-                    <p class="text-xs text-on-surface-variant">@php $collectionRate = $totalSales > 0 ? round(($totalPayments / $totalSales) * 100, 1) : 0; @endphp{{ $collectionRate }}% dari total tagihan</p>
+                    @php
+                        $collectionRate = $totalSales > 0 ? round(($totalPayments / $totalSales) * 100, 1) : 0;
+                    @endphp
+                    <p class="text-xs text-on-surface-variant">{{ $collectionRate }}% dari total tagihan</p>
                 </div>
             </div>
         </div>
@@ -93,7 +96,7 @@
                 <h3 class="font-headline-sm text-headline-sm text-primary mb-1">Penjualan per Hari</h3>
                 <p class="text-sm text-on-surface-variant">Detail transaksi harian dalam periode terpilih</p>
             </div>
-            <button class="text-primary-container hover:bg-primary-container/5 px-4 py-2 rounded-lg font-label-sm transition-colors flex items-center gap-2">
+            <button onclick="alert('Fitur Export CSV akan segera hadir.')" class="text-primary-container hover:bg-primary-container/5 px-4 py-2 rounded-lg font-label-sm transition-colors flex items-center gap-2">
                 <span class="material-symbols-outlined text-[18px]">download</span>
                 Export CSV
             </button>

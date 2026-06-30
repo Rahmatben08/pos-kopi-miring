@@ -25,8 +25,8 @@
                                 <span class="material-symbols-outlined text-secondary">coffee_maker</span>
                             </div>
                             <div>
-                                <p class="font-label-md text-label-md text-primary">{{ $batch->variant->product->name ?? '-' }}</p>
-                                <p class="font-body-sm text-body-sm text-on-surface-variant">{{ $batch->variant->weight_grams }}g × {{ $batch->quantity }}</p>
+                                <p class="font-label-md text-label-md text-primary">{{ $batch->details->count() }} Macam Produk</p>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant">Total: {{ $batch->details->sum('quantity') }} qty</p>
                             </div>
                         </div>
                         @if($batch->status->value === 'paid')

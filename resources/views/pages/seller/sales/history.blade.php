@@ -56,6 +56,7 @@
                         <th class="py-4 px-6 font-semibold text-right">Qty</th>
                         <th class="py-4 px-6 font-semibold text-right">Total</th>
                         <th class="py-4 px-6 font-semibold text-center">Status</th>
+                        <th class="py-4 px-6 font-semibold text-center">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="font-body-sm text-body-sm divide-y divide-outline-variant/30">
@@ -65,17 +66,23 @@
                                 {{ $sale->sale_date->format('d M Y') }}
                             </td>
                             <td class="py-4 px-6">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 bg-surface-variant rounded flex items-center justify-center text-secondary">
-                                        <span class="material-symbols-outlined text-[20px]">coffee</span>
+                                <div class="flex flex-col gap-2">
+                                    @foreach($sale->details as $detail)
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 bg-surface-variant rounded flex items-center justify-center text-secondary">
+                                            <span class="material-symbols-outlined text-[16px]">coffee</span>
+                                        </div>
+                                        <div>
+                                            <span class="font-medium text-primary text-sm">{{ $detail->variant->product->name ?? '-' }}</span>
+                                            <p class="text-xs text-on-surface-variant">{{ $detail->variant->weight_grams }}g &times; {{ $detail->quantity }}</p>
+                                        </div>
                                     </div>
-                                    <div>
-                                        <span class="font-medium text-primary">{{ $sale->variant->product->name ?? '-' }}</span>
-                                        <p class="text-xs text-on-surface-variant">{{ $sale->variant->weight_grams }}g</p>
-                                    </div>
+                                    @endforeach
                                 </div>
                             </td>
-                            <td class="py-4 px-6 text-right">{{ $sale->quantity }}</td>
+                            <td class="py-4 px-6 text-right font-medium text-on-surface">
+                                {{ $sale->details->sum('quantity') }}
+                            </td>
                             <td class="py-4 px-6 text-right font-medium text-primary">Rp {{ number_format($sale->total_price, 0, ',', '.') }}</td>
                             <td class="py-4 px-6 text-center">
                                 @if($sale->status->value === 'paid')
@@ -88,6 +95,13 @@
                                         Belum Disetor
                                     </span>
                                 @endif
+                            </td>
+                            <td class="py-4 px-6 text-center">
+                                <a href="{{ route('seller.sales.print', $sale) }}" target="_blank"
+                                   class="inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded-lg border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined text-[14px]">receipt</span>
+                                    Struk
+                                </a>
                             </td>
                         </tr>
                     @empty

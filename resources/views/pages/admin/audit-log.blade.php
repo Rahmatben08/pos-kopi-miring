@@ -1,123 +1,169 @@
-<x-layout.admin title="Audit Log">
-    <main class="flex-1 p-margin-mobile md:p-margin-desktop bg-surface-container-lowest min-h-screen">
-        {{-- Page Header --}}
-        <header class="mb-lg flex justify-between items-end border-b border-surface-variant pb-md">
-            <div>
-                <h2 class="font-display-lg text-headline-md text-on-surface mb-2">Audit Log Sistem</h2>
-                <p class="font-body-md text-body-md text-on-surface-variant">Review detailed system interactions, configuration changes, and security events.</p>
-            </div>
-            <div class="flex items-center gap-3">
-                <button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-surface-variant transition-colors">
-                    <span class="material-symbols-outlined">notifications</span>
-                </button>
-            </div>
-        </header>
+@php
+    // Deteksi layout berdasarkan role user yang login
+    $userRole = is_object(auth()->user()->role) ? auth()->user()->role->value : auth()->user()->role;
+    $layout   = $userRole === 'manager' ? 'layout.manager' : 'layout.admin';
+@endphp
 
-        {{-- Key Statistics (Bento Grid Style) --}}
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-lg">
-            {{-- Card 1: Total Logs --}}
-            <div class="bg-surface-container-low rounded-2xl p-md shadow-level-1 hover:shadow-level-2 transition-shadow duration-300 border border-surface-variant/50">
-                <div class="flex items-center gap-3 mb-4">
-                    <div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
-                        <span class="material-symbols-outlined">article</span>
-                    </div>
-                    <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Log Entries Today</span>
-                </div>
-                <div class="flex items-baseline gap-2">
-                    <span class="font-headline-sm text-display-lg-mobile text-on-surface">{{ $logs->total() }}</span>
-                    <span class="font-body-sm text-body-sm text-on-surface-variant">entries</span>
-                </div>
-            </div>
+<x-dynamic-component :component="$layout" title="Audit Log">
 
-            {{-- Card 2: Critical Events --}}
-            <div class="bg-surface-container-low rounded-2xl p-md shadow-level-1 hover:shadow-level-2 transition-shadow duration-300 border border-surface-variant/50 relative overflow-hidden">
-                <div class="absolute right-0 top-0 w-32 h-32 bg-error-container/20 rounded-bl-full -mr-10 -mt-10"></div>
-                <div class="flex items-center gap-3 mb-4 relative z-10">
-                    <div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
-                        <span class="material-symbols-outlined">gpp_bad</span>
-                    </div>
-                    <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Critical Events</span>
-                </div>
-                <div class="flex items-baseline gap-2 relative z-10">
-                    <span class="font-headline-sm text-display-lg-mobile text-error">0</span>
-                    <span class="font-body-sm text-body-sm text-on-surface-variant">events</span>
-                </div>
-            </div>
+<style>
+    .detail-row { display: none; }
+    .detail-row.open { display: table-row; }
+    .rotate-icon { transition: transform 0.2s; }
+    .rotated { transform: rotate(180deg); }
+</style>
 
-            {{-- Card 3: Active Users --}}
-            <div class="bg-surface-container-low rounded-2xl p-md shadow-level-1 hover:shadow-level-2 transition-shadow duration-300 border border-surface-variant/50">
-                <div class="flex items-center gap-3 mb-4">
-                    <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
-                        <span class="material-symbols-outlined">group</span>
-                    </div>
-                    <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Active Users</span>
-                </div>
-                <div class="flex items-baseline gap-2">
-                    <span class="font-headline-sm text-display-lg-mobile text-on-surface">{{ $logs->pluck('user_id')->unique()->count() }}</span>
-                    <span class="font-body-sm text-body-sm text-on-surface-variant">users</span>
-                </div>
-            </div>
-        </div>
+{{-- Page Header --}}
+<div class="mb-lg flex items-end justify-between">
+    <div>
+        <h2 class="font-headline-md text-headline-md text-primary mb-1">Audit Log Sistem</h2>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">Rekaman seluruh aktivitas CRUD & Approval secara otomatis.</p>
+    </div>
+</div>
 
-        {{-- Audit Log Table --}}
-        <x-card padding="none">
-            <table class="w-full text-left">
-                <thead class="bg-surface-container-low border-b border-outline-variant/30">
-                    <tr>
-                        <th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">Waktu</th>
-                        <th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">User</th>
-                        <th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">Aksi</th>
-                        <th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">Model</th>
-                        <th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">Details</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-outline-variant/20">
-                    @forelse ($logs as $log)
-                        <tr class="hover:bg-surface-container-low transition-colors border-l-4 {{ $log->user?->role === 'super_admin' ? 'border-purple-500' : ($log->user?->role === 'admin' ? 'border-orange-500' : 'border-green-500') }}">
-                            <td class="px-4 py-3 font-body-sm text-body-sm">{{ $log->created_at->format('d M Y H:i') }}</td>
-                            <td class="px-4 py-3 font-label-md text-label-md">{{ $log->user?->name ?? 'System' }}</td>
-                            <td class="px-4 py-3">
-                                <x-ui.badge size="sm" :variant="$log->action === 'delete' ? 'error' : ($log->action === 'create' ? 'success' : 'warning')">{{ $log->action }}</x-ui.badge>
-                            </td>
-                            <td class="px-4 py-3 font-body-sm text-body-sm text-on-surface-variant">{{ class_basename($log->model_type) }}</td>
-                            <td class="px-4 py-3">
-                                <button class="text-brand-gold hover:text-brand-gold/80 transition-colors" onclick="this.parentElement.parentElement.classList.toggle('expanded')">
-                                    <span class="material-symbols-outlined expand-icon transition-transform">expand_more</span>
-                                </button>
-                            </td>
-                        </tr>
-                        <tr class="json-detail">
-                            <td colspan="5" class="px-4 py-3 bg-surface-container-lowest">
-                                <pre class="text-xs text-on-surface-variant overflow-x-auto">{{ json_encode($log->properties, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="5" class="px-4 py-8 text-center font-body-sm text-body-sm text-on-surface-variant">
-                                Belum ada log aktivitas.
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </x-card>
+{{-- Stats --}}
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-md mb-lg">
+    <div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 shadow-sm">
+        <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Total Log</p>
+        <p class="font-headline-sm text-headline-sm text-primary">{{ $logs->total() }}</p>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 shadow-sm">
+        <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Log Hari Ini</p>
+        <p class="font-headline-sm text-headline-sm text-primary">{{ $logs->getCollection()->filter(fn($l) => $l->created_at->isToday())->count() }}</p>
+    </div>
+    <div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30 shadow-sm">
+        <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2">User Aktif</p>
+        <p class="font-headline-sm text-headline-sm text-primary">{{ $logs->getCollection()->pluck('user_id')->unique()->count() }}</p>
+    </div>
+</div>
 
-        <div class="mt-md">
-            {{ $logs->links() }}
-        </div>
-    </main>
+{{-- Filter --}}
+<form method="GET" class="flex flex-wrap gap-sm mb-md bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/30">
+    <select name="action" class="flex-1 min-w-[140px] rounded-lg border border-outline-variant bg-surface px-3 py-2 text-sm text-on-surface">
+        <option value="">Semua Aksi</option>
+        <option value="created"  {{ request('action') === 'created'  ? 'selected' : '' }}>Created</option>
+        <option value="updated"  {{ request('action') === 'updated'  ? 'selected' : '' }}>Updated</option>
+        <option value="deleted"  {{ request('action') === 'deleted'  ? 'selected' : '' }}>Deleted</option>
+    </select>
+    <select name="model_type" class="flex-1 min-w-[140px] rounded-lg border border-outline-variant bg-surface px-3 py-2 text-sm text-on-surface">
+        <option value="">Semua Model</option>
+        @foreach(['Sale','Order','Payment','ProductReturn','ProductVariant','User','Product'] as $model)
+        <option value="{{ $model }}" {{ request('model_type') === $model ? 'selected' : '' }}>{{ $model }}</option>
+        @endforeach
+    </select>
+    <button type="submit" class="px-4 py-2 bg-primary text-on-primary rounded-lg text-sm font-medium hover:opacity-90 transition-opacity">
+        Filter
+    </button>
+    @if(request()->hasAny(['action','model_type']))
+    <a href="{{ request()->url() }}" class="px-4 py-2 border border-outline rounded-lg text-sm text-on-surface-variant hover:bg-surface-container transition-colors">
+        Reset
+    </a>
+    @endif
+</form>
 
-    <style>
-        .json-detail {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease-out;
-        }
-        .expanded .json-detail {
-            max-height: 500px;
-        }
-        .expanded .expand-icon {
-            transform: rotate(180deg);
-        }
-    </style>
-</x-layout.admin>
+{{-- Table --}}
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/30 overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left">
+            <thead class="bg-surface-container border-b border-outline-variant/30 text-xs uppercase tracking-wider text-on-surface-variant">
+                <tr>
+                    <th class="px-4 py-3">Waktu</th>
+                    <th class="px-4 py-3">User</th>
+                    <th class="px-4 py-3">Aksi</th>
+                    <th class="px-4 py-3">Model</th>
+                    <th class="px-4 py-3">ID</th>
+                    <th class="px-4 py-3 text-center">Detail</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/20 text-sm">
+                @forelse ($logs as $log)
+                @php
+                    $actionColor = match($log->action) {
+                        'created' => 'bg-[#e6f4ea] text-[#137333]',
+                        'updated' => 'bg-[#FEF7E0] text-[#b06000]',
+                        'deleted' => 'bg-error-container text-error',
+                        default   => 'bg-surface-container text-on-surface-variant',
+                    };
+                    $roleColor = match($log->user?->role?->value ?? $log->user?->role ?? '') {
+                        'super_admin' => 'border-l-purple-500',
+                        'admin'       => 'border-l-orange-400',
+                        'manager'     => 'border-l-blue-400',
+                        'seller'      => 'border-l-green-500',
+                        default       => 'border-l-outline',
+                    };
+                @endphp
+                <tr class="hover:bg-surface-container/50 transition-colors border-l-4 {{ $roleColor }}">
+                    <td class="px-4 py-3 text-on-surface-variant whitespace-nowrap">
+                        {{ $log->created_at->format('d M Y') }}<br>
+                        <span class="text-xs opacity-70">{{ $log->created_at->format('H:i:s') }}</span>
+                    </td>
+                    <td class="px-4 py-3 font-medium text-on-surface">
+                        {{ $log->user?->name ?? 'System' }}
+                        <br><span class="text-xs text-on-surface-variant">{{ $log->user?->role?->label() ?? '' }}</span>
+                    </td>
+                    <td class="px-4 py-3">
+                        <span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $actionColor }}">
+                            {{ strtoupper($log->action) }}
+                        </span>
+                    </td>
+                    <td class="px-4 py-3 text-on-surface font-medium">{{ $log->model_type }}</td>
+                    <td class="px-4 py-3 text-on-surface-variant font-mono text-xs">#{{ $log->model_id }}</td>
+                    <td class="px-4 py-3 text-center">
+                        <button onclick="toggleDetail('detail-{{ $log->id }}')"
+                            class="text-on-surface-variant hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined text-[18px] rotate-icon" id="icon-{{ $log->id }}">expand_more</span>
+                        </button>
+                    </td>
+                </tr>
+                {{-- Detail Row --}}
+                <tr id="detail-{{ $log->id }}" class="detail-row bg-surface-container-lowest">
+                    <td colspan="6" class="px-6 py-3">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                            @if($log->old_values)
+                            <div>
+                                <p class="font-semibold text-error mb-1">Nilai Sebelum:</p>
+                                <pre class="bg-surface-container rounded-lg p-3 overflow-x-auto text-on-surface-variant leading-relaxed">{{ json_encode($log->old_values, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre>
+                            </div>
+                            @endif
+                            @if($log->new_values)
+                            <div>
+                                <p class="font-semibold text-[#137333] mb-1">Nilai Sesudah:</p>
+                                <pre class="bg-surface-container rounded-lg p-3 overflow-x-auto text-on-surface-variant leading-relaxed">{{ json_encode($log->new_values, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre>
+                            </div>
+                            @endif
+                            @if(!$log->old_values && !$log->new_values)
+                            <div class="col-span-2 text-on-surface-variant italic">Tidak ada detail perubahan.</div>
+                            @endif
+                        </div>
+                    </td>
+                </tr>
+                @empty
+                <tr>
+                    <td colspan="6" class="px-4 py-12 text-center">
+                        <span class="material-symbols-outlined text-outline text-5xl mb-3 block">history</span>
+                        <p class="text-on-surface-variant text-sm">Belum ada log aktivitas.</p>
+                    </td>
+                </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{{-- Pagination --}}
+@if($logs->hasPages())
+<div class="mt-md">
+    {{ $logs->withQueryString()->links() }}
+</div>
+@endif
+
+<script>
+function toggleDetail(id) {
+    const row  = document.getElementById(id);
+    const icon = document.getElementById('icon-' + id.replace('detail-', ''));
+    row.classList.toggle('open');
+    icon.classList.toggle('rotated');
+}
+</script>
+
+</x-dynamic-component>

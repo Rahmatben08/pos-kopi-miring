@@ -84,7 +84,7 @@
                 <!-- Login Form -->
                 <form method="POST" action="{{ route('login') }}" class="space-y-md">
                     @csrf
-                    <input type="hidden" name="role" id="selectedRoleForm" value="{{ \App\Enums\UserRole::cases()[0]->value }}">
+                    @csrf
 
                     <!-- Email Input -->
                     <div>
@@ -184,11 +184,20 @@
                 <!-- Role Selection -->
                 <div class="mt-lg flex flex-wrap gap-sm justify-center">
                     @foreach (\App\Enums\UserRole::cases() as $role)
+                        @php
+                            $demoEmail = match($role->value) {
+                                'super_admin' => 'superadmin@kopimiring.id',
+                                'admin' => 'admin@kopimiring.id',
+                                'manager' => 'manager@kopimiring.id',
+                                'produksi' => 'produksi@kopimiring.id',
+                                'seller' => 'seller@kopimiring.id',
+                                default => ''
+                            };
+                        @endphp
                         <button
                             type="button"
-                            onclick="selectRole('{{ $role->value }}')"
-                            id="role-{{ $loop->index }}"
-                            class="px-md py-xs rounded-full border border-outline-variant font-label-sm text-label-sm text-on-surface-variant hover:border-primary hover:text-primary transition-colors focus:ring-2 focus:ring-primary focus:outline-none {{ $loop->first ? 'bg-surface-container' : '' }}"
+                            onclick="fillDemoEmail('{{ $demoEmail }}', this)"
+                            class="role-pill px-md py-xs rounded-full border border-outline-variant font-label-sm text-label-sm text-on-surface-variant hover:border-primary hover:text-primary transition-colors focus:ring-2 focus:ring-primary focus:outline-none"
                         >
                             {{ $role->label() }}
                         </button>
@@ -223,60 +232,14 @@
             }
         }
 
-        function selectRole(roleValue) {
-            // Update hidden input
-            document.getElementById('selectedRoleForm').value = roleValue;
-            // Update button styles
-            const buttons = document.querySelectorAll('[id^="role-"]');
-            buttons.forEach(btn => btn.classList.remove('bg-surface-container'));
-            // Highlight the correct button based on role
-            const roleLabels = {
-                'super_admin': 'Super Admin',
-                'admin': 'Admin',
-                'manager': 'Manager',
-                'seller': 'Seller',
-                'produksi': 'Tim Produksi'
-            };
-            const targetLabel = roleLabels[roleValue];
-            buttons.forEach(btn => {
-                if (btn.textContent.trim() === targetLabel) {
-                    btn.classList.add('bg-surface-container');
-                }
-            });
-        }
+        function fillDemoEmail(email, btnElement) {
+            document.getElementById('email').value = email;
+            document.getElementById('password').value = 'password';
 
-        // Auto-detect role from email domain
-        document.getElementById('email').addEventListener('blur', function() {
-            const email = this.value.toLowerCase();
-            const roleMap = {
-                'superadmin@kopimiring.id': 'super_admin',
-                'admin@kopimiring.id': 'admin',
-                'manager@kopimiring.id': 'manager',
-                'seller@kopimiring.id': 'seller',
-                'kopigandaria@kopimiring.id': 'seller'
-            };
-            if (roleMap[email]) {
-                selectRole(roleMap[email]);
-                // Highlight the correct button
-                const buttons = document.querySelectorAll('[id^="role-"]');
-                buttons.forEach(btn => {
-                    btn.classList.remove('bg-surface-container');
-                    if (btn.textContent.trim() === getRoleLabel(roleMap[email])) {
-                        btn.classList.add('bg-surface-container');
-                    }
-                });
-            }
-        });
+            const buttons = document.querySelectorAll('.role-pill');
+            buttons.forEach(btn => btn.classList.remove('bg-surface-container', 'text-primary', 'border-primary'));
 
-        function getRoleLabel(roleValue) {
-            const labels = {
-                'super_admin': 'Super Admin',
-                'admin': 'Admin',
-                'manager': 'Manajer',
-                'seller': 'Seller',
-                'produksi': 'Tim Produksi'
-            };
-            return labels[roleValue] || '';
+            btnElement.classList.add('bg-surface-container', 'text-primary', 'border-primary');
         }
     </script>
 </x-layout.guest>

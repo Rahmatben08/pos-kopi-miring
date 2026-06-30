@@ -23,7 +23,7 @@ class DashboardController extends Controller
             'pending_returns' => ReturnModel::where('status', 'pending')->count(),
         ];
 
-        $recentSales = Sale::with(['seller', 'variant.product'])->latest()->limit(5)->get();
+        $recentSales = Sale::with(['seller', 'details.variant.product'])->latest()->limit(5)->get();
         $notifications = Notification::where('user_id', auth()->id())->where('is_read', false)->limit(5)->get();
 
         return view('pages.admin.dashboard', compact('stats', 'recentSales', 'notifications'));

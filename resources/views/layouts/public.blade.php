@@ -19,8 +19,28 @@
                 </nav>
 
                 <div class="flex items-center gap-sm">
-                    <x-ui.button :tag="'a'" :href="route('login')" variant="outline" size="sm">Masuk</x-ui.button>
-                    <x-ui.button :tag="'a'" :href="route('register')" variant="primary" size="sm">Daftar</x-ui.button>
+                    @auth
+                        @php
+                            $dashboardRoute = match (true) {
+                                auth()->user()->isSuperAdmin() => route('admin.dashboard'),
+                                auth()->user()->isAdmin() => route('admin.dashboard'),
+                                auth()->user()->isManager() => route('manager.dashboard'),
+                                auth()->user()->isSeller() => route('seller.dashboard'),
+                                auth()->user()->isProduksi() => route('production.dashboard'),
+                                default => route('home'),
+                            };
+                        @endphp
+                        @if($dashboardRoute !== route('home'))
+                            <x-ui.button :tag="'a'" :href="$dashboardRoute" variant="primary" size="sm">Dashboard</x-ui.button>
+                        @endif
+                        <form method="POST" action="{{ route('logout') ?? '/logout' }}" class="inline">
+                            @csrf
+                            <x-ui.button :tag="'button'" type="submit" variant="outline" size="sm">Keluar</x-ui.button>
+                        </form>
+                    @else
+                        <x-ui.button :tag="'a'" :href="route('login')" variant="outline" size="sm">Masuk</x-ui.button>
+                        <x-ui.button :tag="'a'" :href="route('register')" variant="primary" size="sm">Daftar</x-ui.button>
+                    @endauth
                 </div>
             </div>
         </header>

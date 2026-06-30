@@ -21,7 +21,16 @@
 }
 
 @layer components {
+    .glass-panel {
+        @apply bg-surface-container-lowest/80 backdrop-blur-md border border-outline-variant/30 shadow-glass;
+    }
     .glass-card {
-        @apply bg-white/70 backdrop-blur-md border border-white/20 rounded-xl shadow-level-1;
+        @apply bg-white/60 backdrop-blur-xl border border-white/60 rounded-2xl shadow-[0_8px_32px_rgba(61,28,2,0.08)] transition-all duration-300;
+    }
+    .glass-card:hover {
+        @apply shadow-[0_16px_48px_rgba(200,137,42,0.15)] transform -translate-y-1 bg-white/80;
+    }
+    .animate-page-enter {
+        @apply animate-fade-in animate-slide-up;
     }
 }

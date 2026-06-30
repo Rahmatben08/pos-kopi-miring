@@ -160,8 +160,8 @@
                                 @forelse ($recentSales as $sale)
                                     <tr class="hover:bg-surface-variant/30 transition-colors">
                                         <td class="py-4 text-on-surface-variant">{{ $sale->created_at->format('d M, H:i') }}</td>
-                                        <td class="py-4 font-medium text-primary">{{ $sale->variant->product->name ?? 'Produk' }}</td>
-                                        <td class="py-4 text-right">{{ $sale->quantity }}</td>
+                                        <td class="py-4 font-medium text-primary">{{ $sale->details->count() }} Macam Item</td>
+                                        <td class="py-4 text-right">{{ $sale->details->sum('quantity') }}</td>
                                         <td class="py-4 text-right">Rp {{ number_format($sale->total_price, 0, ',', '.') }}</td>
                                         <td class="py-4 text-center">
                                             @if($sale->is_settled)

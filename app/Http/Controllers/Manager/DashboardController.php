@@ -20,14 +20,16 @@ class DashboardController extends Controller
         ];
 
         $topSellers = User::where('role', 'seller')
-            ->withCount(['sales' => function ($q) {
-                $q->whereMonth('sale_date', now()->month);
-            }])
-            ->orderByDesc('sales_count')
+            ->where('status', 'active')
+            ->withSum(['sales as total_sales_revenue' => function ($q) {
+                $q->whereMonth('sale_date', now()->month)
+                  ->whereYear('sale_date', now()->year);
+            }], 'total_price')
+            ->orderByDesc('total_sales_revenue')
             ->limit(5)
             ->get();
 
-        $recentSales = Sale::with(['seller', 'variant.product'])->latest()->limit(10)->get();
+        $recentSales = Sale::with(['seller', 'details.variant.product'])->latest()->limit(10)->get();
 
         return view('pages.manager.dashboard', compact('stats', 'topSellers', 'recentSales'));
     }

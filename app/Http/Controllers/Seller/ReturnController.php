@@ -6,17 +6,19 @@ use App\Http\Controllers\Controller;
 use App\Models\ProductReturn;
 use App\Models\Sale;
 use App\Models\ProductVariant;
+use App\Models\SellerStock;
 use Illuminate\Http\Request;
 
 class ReturnController extends Controller
 {
     public function create()
     {
-        $sales = Sale::with('variant.product')
+        $sellerStocks = SellerStock::with('variant.product')
             ->where('seller_id', auth()->id())
+            ->where('quantity', '>', 0)
             ->get();
 
-        return view('pages.seller.returns.create', compact('sales'));
+        return view('pages.seller.returns.create', compact('sellerStocks'));
     }
 
     public function store(Request $request)
@@ -26,6 +28,14 @@ class ReturnController extends Controller
             'quantity' => 'required|integer|min:1',
             'reason' => 'required|string',
         ]);
+
+        $sellerStock = SellerStock::where('seller_id', auth()->id())
+            ->where('variant_id', $request->variant_id)
+            ->first();
+
+        if (!$sellerStock || $sellerStock->quantity < $request->quantity) {
+            return back()->withErrors(['quantity' => 'Stok Anda tidak mencukupi untuk diretur.'])->withInput();
+        }
 
         ProductReturn::create([
             'seller_id' => auth()->id(),

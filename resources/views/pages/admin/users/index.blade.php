@@ -9,10 +9,16 @@
             <h2 class="font-headline-md text-headline-md text-on-surface mb-2">Manajemen User</h2>
             <p class="font-body-md text-on-surface-variant">Buat, kelola, dan verifikasi akun pengguna sistem.</p>
         </div>
-        <a href="{{ route('admin.sellers.pending') }}" class="px-4 py-2.5 bg-primary text-on-primary rounded-lg hover:bg-opacity-95 transition-colors font-label-md text-label-md flex items-center gap-2 shadow-sm">
-            <span class="material-symbols-outlined">person_add</span>
-            Pendaftaran Seller
-        </a>
+        <div class="flex items-center gap-3">
+            <a href="{{ route('admin.users.create') }}" class="px-4 py-2.5 bg-accent text-white rounded-lg hover:bg-opacity-95 transition-colors font-label-md text-label-md flex items-center gap-2 shadow-sm">
+                <span class="material-symbols-outlined">person_add</span>
+                Tambah User
+            </a>
+            <a href="{{ route('admin.sellers.pending') }}" class="px-4 py-2.5 bg-primary text-on-primary rounded-lg hover:bg-opacity-95 transition-colors font-label-md text-label-md flex items-center gap-2 shadow-sm">
+                <span class="material-symbols-outlined">verified_user</span>
+                Pendaftaran Seller
+            </a>
+        </div>
     </header>
 
     {{-- Role Statistics --}}

@@ -30,6 +30,31 @@ class UserController extends Controller
         return view('pages.admin.users.index', compact('users'));
     }
 
+    public function create()
+    {
+        return view('pages.admin.users.create');
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users',
+            'password' => 'required|string|min:8|confirmed',
+            'role' => 'required|in:super_admin,admin,produksi,manager,seller',
+        ]);
+
+        $user = User::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => \Illuminate\Support\Facades\Hash::make($validated['password']),
+            'role' => $validated['role'],
+            'status' => 'active',
+        ]);
+
+        return redirect()->route('admin.users.index')->with('success', 'User berhasil ditambahkan.');
+    }
+
     public function show(User $user)
     {
         $user->load('sellerProfile');

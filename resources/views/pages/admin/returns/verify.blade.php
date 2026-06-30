@@ -84,10 +84,17 @@
             <h3 class="font-headline-sm text-headline-sm text-primary mb-6">Keputusan Verifikasi</h3>
             
             <div class="grid grid-cols-2 gap-4 mb-6">
-                <form action="{{ route('admin.returns.approve', $return) }}" method="POST">
+                <form action="{{ route('admin.returns.approve', $return) }}" method="POST" class="bg-success/5 border border-success/30 rounded-xl p-4">
                     @csrf
-                    <button type="submit" class="w-full p-4 bg-success/10 border-2 border-success rounded-xl hover:bg-success/20 transition-colors flex items-center justify-center gap-3">
-                        <span class="material-symbols-outlined text-success text-2xl">check_circle</span>
+                    <div class="mb-4">
+                        <label class="block font-label-sm text-on-surface-variant mb-2">Tindakan Stok</label>
+                        <select name="return_action" required class="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg focus:border-success focus:ring-1 focus:ring-success outline-none text-body-sm">
+                            <option value="waste">Buang / Waste (Barang Rusak)</option>
+                            <option value="restock">Kembalikan ke Stok Pusat (Overstock)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full p-3 bg-success/10 border-2 border-success rounded-xl hover:bg-success/20 transition-colors flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined text-success text-xl">check_circle</span>
                         <span class="font-label-md text-success">Setujui Retur</span>
                     </button>
                 </form>
