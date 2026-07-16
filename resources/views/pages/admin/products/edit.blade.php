@@ -80,7 +80,7 @@
                     <span class="material-symbols-outlined text-primary-container">inventory_2</span>
                     <h3 class="font-headline-sm text-headline-sm text-primary-container">Varian Produk</h3>
                 </div>
-                <div x-data="{ variants: @js(old('variants', $product->variants->toArray())) }" class="space-y-sm">
+                <div x-data='{ variants: @json(old("variants", $product->variants->toArray())) }' class="space-y-sm">
                     <template x-for="(variant, index) in variants" :key="index">
                         <div class="grid grid-cols-1 md:grid-cols-5 gap-sm p-4 rounded-lg bg-surface-container-low border border-outline-variant/30">
                             <div>
