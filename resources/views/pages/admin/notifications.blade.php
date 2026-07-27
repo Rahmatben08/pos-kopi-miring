@@ -1,5 +1,5 @@
 <x-layout.admin title="Notifikasi">
-    <main class="flex-1 md:ml-64 mt-16 pt-lg px-margin-mobile md:px-margin-desktop pb-32 md:pb-lg w-full max-w-container-max mx-auto">
+    <main class="w-full max-w-container-max mx-auto">
         {{-- Header Section --}}
         <header class="mb-lg flex flex-col md:flex-row md:items-end justify-between gap-md">
             <div>

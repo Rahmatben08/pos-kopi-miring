@@ -1,10 +1,16 @@
 <x-layout.public title="Beranda">
     <style>
         .parallax-bg {
-            background-attachment: fixed;
+            background-attachment: scroll;
             background-position: center;
             background-repeat: no-repeat;
             background-size: cover;
+        }
+
+        @media (min-width: 768px) {
+            .parallax-bg {
+                background-attachment: fixed;
+            }
         }
         .reveal {
             opacity: 0;
@@ -49,7 +55,7 @@
     <!-- HERO SECTION -->
     <section class="relative h-screen flex items-center justify-center parallax-bg overflow-hidden border-b-4 border-[#C8892A]" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAnN8bSreoKj5oLHHd467fPNX-Cr3rbPHaOW0VCH7cVBR_skRdSOORXTtqCsPfsfpVZfuEfNhXDXePKtY5dT7XMbr7w4PFcO6LPPr72uwG3OQMwBUztoG54HJkvJYVSdY7AR9VNK1ZMSeRXRbHJ1EtLcg2CJ7W1QPYd6YNbLf7Q-vFt5zl8HkV7c1jX2ghRI-_TN3AGbLpgnkhaKmfjphYty8GxBQ6fsByK39Krqjmg6qQgWtn_Qt5V7j1VI6aMkpJP4JXj174U82c');">
         <div class="absolute inset-0 bg-primary/60 z-0"></div>
-        <div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-3xl mx-auto mt-20 reveal active">
+        <div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-3xl mx-auto mt-10 sm:mt-16 md:mt-20 reveal active">
             <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-primary mb-md drop-shadow-lg">
                 Kopi Asli, Harga Miring
             </h1>

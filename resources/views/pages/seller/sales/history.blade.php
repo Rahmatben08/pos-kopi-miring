@@ -116,8 +116,8 @@
             </table>
         </div>
         @if($sales->hasPages())
-            <div class="px-6 py-4 flex items-center justify-between border-t border-outline-variant/30 bg-surface-container-lowest">
-                <div class="font-body-sm text-body-sm text-on-surface-variant">
+            <div class="px-6 py-4 flex flex-col sm:flex-row items-center justify-between border-t border-outline-variant/30 bg-surface-container-lowest gap-sm">
+                <div class="font-body-sm text-body-sm text-on-surface-variant text-center sm:text-left">
                     Menampilkan {{ $sales->firstItem() }}-{{ $sales->lastItem() }} dari {{ $sales->total() }} transaksi
                 </div>
                 <div class="flex items-center gap-1">

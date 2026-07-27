@@ -5,12 +5,12 @@
     </style>
 
     {{-- Page Header --}}
-    <div class="flex justify-between items-center mb-lg">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-lg gap-sm">
         <div>
             <h2 class="font-headline-md text-headline-md text-primary mb-2">Status Retur Barang</h2>
             <p class="font-body-sm text-on-surface-variant">Pantau status pengajuan retur Anda</p>
         </div>
-        <a href="{{ route('seller.returns.create') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors shadow-sm">
+        <a href="{{ route('seller.returns.create') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors shadow-sm w-full sm:w-auto justify-center">
             <span class="material-symbols-outlined text-[18px]">add</span>
             Ajukan Retur Baru
         </a>

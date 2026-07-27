@@ -139,7 +139,7 @@
             </section>
 
             {{-- Action Buttons --}}
-            <div class="flex justify-end gap-sm">
+            <div class="flex flex-wrap justify-end gap-sm">
                 <x-ui.button variant="ghost" :tag="'a'" :href="route('seller.dashboard')">Batal</x-ui.button>
                 <x-ui.button variant="primary" type="submit">
                     <x-icon name="save" class="text-[18px]" />

@@ -19,23 +19,23 @@
         <div class="space-y-sm">
             @forelse ($receivedBatches as $batch)
                 <div class="p-4 rounded-lg border border-outline-variant/30 hover:border-accent/50 hover:bg-surface-container-low/50 transition-all">
-                    <div class="flex items-center justify-between mb-sm">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 bg-surface-container rounded-lg flex items-center justify-center">
+                    <div class="flex flex-wrap items-center justify-between mb-sm gap-sm">
+                        <div class="flex items-center gap-3 min-w-0 flex-1">
+                            <div class="w-10 h-10 bg-surface-container rounded-lg flex items-center justify-center flex-shrink-0">
                                 <span class="material-symbols-outlined text-secondary">coffee_maker</span>
                             </div>
-                            <div>
-                                <p class="font-label-md text-label-md text-primary">{{ $batch->details->count() }} Macam Produk</p>
+                            <div class="min-w-0">
+                                <p class="font-label-md text-label-md text-primary truncate">{{ $batch->details->count() }} Macam Produk</p>
                                 <p class="font-body-sm text-body-sm text-on-surface-variant">Total: {{ $batch->details->sum('quantity') }} qty</p>
                             </div>
                         </div>
                         @if($batch->status->value === 'paid')
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#e6f4ea] text-[#137333] border border-[#ceead6]">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium flex-shrink-0 bg-[#e6f4ea] text-[#137333] border border-[#ceead6]">
                                 <span class="material-symbols-outlined text-[14px] mr-1">check_circle</span>
                                 Selesai
                             </span>
                         @else
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#FEF7E0] text-[#B06000] border border-[#FEEFC3]">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium flex-shrink-0 bg-[#FEF7E0] text-[#B06000] border border-[#FEEFC3]">
                                 <span class="material-symbols-outlined text-[14px] mr-1">schedule</span>
                                 Menunggu
                             </span>

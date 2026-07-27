@@ -43,7 +43,7 @@
                 @endif
             </div>
 
-            <div class="flex gap-4 justify-end">
+            <div class="flex flex-wrap gap-4 justify-end">
                 <a href="{{ route('seller.payments.index') }}" class="px-6 py-2 rounded-lg font-label-md text-primary border border-primary hover:bg-surface-container-high transition-colors">
                     Batal
                 </a>

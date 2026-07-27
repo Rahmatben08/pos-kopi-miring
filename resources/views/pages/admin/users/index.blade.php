@@ -4,17 +4,17 @@
     </style>
 
     {{-- Page Header --}}
-    <header class="mb-lg flex justify-between items-end border-b border-surface-variant pb-md">
+    <header class="mb-lg flex flex-col sm:flex-row sm:items-end justify-between border-b border-surface-variant pb-md gap-3">
         <div>
             <h2 class="font-headline-md text-headline-md text-on-surface mb-2">Manajemen User</h2>
             <p class="font-body-md text-on-surface-variant">Buat, kelola, dan verifikasi akun pengguna sistem.</p>
         </div>
-        <div class="flex items-center gap-3">
-            <a href="{{ route('admin.users.create') }}" class="px-4 py-2.5 bg-accent text-white rounded-lg hover:bg-opacity-95 transition-colors font-label-md text-label-md flex items-center gap-2 shadow-sm">
+        <div class="flex flex-wrap items-center gap-3">
+            <a href="{{ route('admin.users.create') }}" class="px-4 py-2.5 bg-accent text-white rounded-lg hover:bg-opacity-95 transition-colors font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm flex-1 sm:flex-none">
                 <span class="material-symbols-outlined">person_add</span>
                 Tambah User
             </a>
-            <a href="{{ route('admin.sellers.pending') }}" class="px-4 py-2.5 bg-primary text-on-primary rounded-lg hover:bg-opacity-95 transition-colors font-label-md text-label-md flex items-center gap-2 shadow-sm">
+            <a href="{{ route('admin.sellers.pending') }}" class="px-4 py-2.5 bg-primary text-on-primary rounded-lg hover:bg-opacity-95 transition-colors font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm flex-1 sm:flex-none">
                 <span class="material-symbols-outlined">verified_user</span>
                 Pendaftaran Seller
             </a>
@@ -48,25 +48,22 @@
     </div>
 
     {{-- Filter Bar --}}
-    <form action="{{ route('admin.users.index') }}" method="GET" class="bg-surface-container-lowest rounded-xl p-4 shadow-ambient border border-surface-variant mb-gutter flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3 flex-1">
-            <div class="relative w-64">
+    <form action="{{ route('admin.users.index') }}" method="GET" class="bg-surface-container-lowest rounded-xl p-4 shadow-ambient border border-surface-variant mb-gutter flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3 flex-1">
+            <div class="relative flex-1 sm:flex-none sm:w-64">
                 <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
                 <input type="text" name="search" value="{{ request('search') }}" class="w-full pl-10 pr-4 py-2 bg-surface-container border border-outline-variant rounded-lg font-body-sm text-body-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Cari nama atau email..." />
             </div>
-            <select name="role" class="px-4 py-2 border border-outline-variant bg-transparent rounded-lg font-body-sm text-body-sm text-on-surface-variant focus:outline-none focus:border-primary transition-colors cursor-pointer">
+            <select name="role" class="flex-1 sm:flex-none px-4 py-2 border border-outline-variant bg-transparent rounded-lg font-body-sm text-body-sm text-on-surface-variant focus:outline-none focus:border-primary transition-colors cursor-pointer">
                 <option value="">Semua Peran</option>
                 <option value="super_admin" @selected(request('role') === 'super_admin')>Super Admin</option>
                 <option value="admin" @selected(request('role') === 'admin')>Admin Operasional</option>
-                <option value="manager" @selected(request('role') === 'manager')>Eksekutif Manajer</option>
-                <option value="produksi" @selected(request('role') === 'produksi')>Tim Produksi</option>
+                <option value="manager" @selected(request('role') === 'manager')>Manager</option>
+                <option value="produksi" @selected(request('role') === 'produksi')>Produksi</option>
                 <option value="seller" @selected(request('role') === 'seller')>Seller</option>
             </select>
-            <button type="submit" class="px-4 py-2 bg-accent text-white rounded-lg font-label-sm hover:bg-accent/90 transition-colors flex items-center gap-2">
-                <span class="material-symbols-outlined text-[16px]">filter_list</span>
-                Filter
-            </button>
         </div>
+        <button type="submit" class="py-2 px-6 bg-primary text-on-primary hover:bg-primary/90 rounded-lg font-label-sm transition-colors w-full sm:w-auto">Filter</button>
     </form>
 
     {{-- Users Table --}}

@@ -14,7 +14,7 @@
     <section class="bg-surface-container-lowest py-xl px-margin-mobile md:px-margin-desktop">
         <div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-2 gap-lg items-center">
             <!-- Left Image -->
-            <div class="w-full h-[400px] md:h-[500px] rounded-xl overflow-hidden bg-surface-container" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA6IAMaEojivYiwcDKKQro7flQwWzJBxh77qAP7gCvH524cf-LjoDCzrxdoMYBFYZYMeYPSgz69Jt2c_fCY9jaTMRDmBFH9T61PsdK0y3JE53wMhu4LH-WvwWTaoSiOlsqwmpMdE8aDOOWMlnQ4ytUecVM4rmnytOQYPcohNF8JalNjNVpvNbgUy2t91o0zzGAgl9B0W9qpuiR1P12nwufrPUesGAamt-MsIkxeUEDGVlWmPa0oBclcyeEtj9s6bjhF22oHZCouD4k'); background-size: cover; background-position: center;" data-alt="Coffee farm in Indonesia mountains">
+            <div class="w-full h-[250px] sm:h-[350px] md:h-[500px] rounded-xl overflow-hidden bg-surface-container" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA6IAMaEojivYiwcDKKQro7flQwWzJBxh77qAP7gCvH524cf-LjoDCzrxdoMYBFYZYMeYPSgz69Jt2c_fCY9jaTMRDmBFH9T61PsdK0y3JE53wMhu4LH-WvwWTaoSiOlsqwmpMdE8aDOOWMlnQ4ytUecVM4rmnytOQYPcohNF8JalNjNVpvNbgUy2t91o0zzGAgl9B0W9qpuiR1P12nwufrPUesGAamt-MsIkxeUEDGVlWmPa0oBclcyeEtj9s6bjhF22oHZCouD4k'); background-size: cover; background-position: center;" data-alt="Coffee farm in Indonesia mountains">
             </div>
             <!-- Right Text -->
             <div class="flex flex-col gap-sm">

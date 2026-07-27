@@ -74,7 +74,7 @@
 
                                 <div>
                                     <label class="block font-label-md text-label-md text-primary mb-xs">Upload Foto Toko (Tampak Depan)</label>
-                                    <div class="mt-1 flex justify-center px-lg py-xl border-2 border-outline-variant border-dashed rounded-lg bg-surface hover:bg-surface-container-low transition-colors cursor-pointer group">
+                                    <div class="mt-1 flex justify-center px-md md:px-lg py-lg md:py-xl border-2 border-outline-variant border-dashed rounded-lg bg-surface hover:bg-surface-container-low transition-colors cursor-pointer group">
                                         <div class="space-y-sm text-center">
                                             <span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors">cloud_upload</span>
                                             <div class="flex text-body-sm text-on-surface-variant">
@@ -110,12 +110,12 @@
                             </div>
                         </div>
 
-                        <div class="pt-sm flex justify-end">
+                        <div class="pt-sm flex flex-wrap justify-end gap-sm">
                             <button
                                 type="button"
                                 x-show="step > 1"
                                 @click="step--"
-                                class="font-label-md text-label-md text-on-surface-variant hover:text-primary mr-sm"
+                                class="font-label-md text-label-md text-on-surface-variant hover:text-primary px-sm py-xs"
                             >
                                 <span class="material-symbols-outlined text-[18px] inline align-middle">arrow_back</span>
                                 Kembali

@@ -12,23 +12,23 @@
 
     <div x-data="{ showAllocateModal: {{ $errors->any() ? 'true' : 'false' }} }">
         {{-- Page Header --}}
-    <div class="flex justify-between items-end mb-lg">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-lg gap-4">
         <div>
             <h2 class="font-headline-md text-headline-md text-primary mb-2">Stok Gudang Utama</h2>
             <p class="font-body-sm text-on-surface-variant">Manage inventory and distribution</p>
         </div>
-        <div class="flex items-center gap-4">
-            <form action="{{ route('admin.stock.index') }}" method="GET" class="flex items-center gap-3">
-                <div class="relative">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <form action="{{ route('admin.stock.index') }}" method="GET" class="flex flex-wrap items-center gap-3">
+                <div class="relative flex-1 sm:flex-none">
                     <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
-                    <input type="text" name="search" value="{{ request('search') }}" class="pl-10 pr-4 py-2 border border-outline-variant rounded-full bg-surface-container-low text-on-surface font-body-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary w-64" placeholder="Cari produk..." />
+                    <input type="text" name="search" value="{{ request('search') }}" class="pl-10 pr-4 py-2 border border-outline-variant rounded-full bg-surface-container-low text-on-surface font-body-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary w-full sm:w-64" placeholder="Cari produk..." />
                 </div>
                 <label class="flex items-center gap-2 cursor-pointer px-4 py-2 border border-outline-variant rounded-lg bg-surface-container-low">
                     <input type="checkbox" name="low_stock" value="1" @checked(request('low_stock')) class="rounded border-outline-variant text-accent focus:ring-accent">
                     <span class="font-label-sm text-label-sm text-on-surface-variant">Stok Menipis</span>
                 </label>
             </form>
-            <button @click="showAllocateModal = true" class="bg-primary text-on-primary hover:bg-primary/90 px-4 py-2 rounded-lg font-label-md transition-colors flex items-center gap-2">
+            <button @click="showAllocateModal = true" class="bg-primary text-on-primary hover:bg-primary/90 px-4 py-2 rounded-lg font-label-md transition-colors flex items-center justify-center gap-2">
                 <span class="material-symbols-outlined text-[20px]">local_shipping</span>
                 Alokasi Stok
             </button>

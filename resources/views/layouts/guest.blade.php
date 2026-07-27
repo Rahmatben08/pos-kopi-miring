@@ -28,6 +28,22 @@
             font-feature-settings: 'liga' !important;
         }
 
+        [x-cloak] { display: none !important; }
+
+        .safe-area-bottom {
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        @media (max-width: 767px) {
+            .hide-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .hide-scrollbar {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        }
+
         /* Print Styles Fallback */
         @media print {
             .print\:hidden {

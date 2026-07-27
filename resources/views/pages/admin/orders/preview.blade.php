@@ -30,16 +30,16 @@
 
     <main class="flex-grow flex flex-col w-full">
         {{-- Action Bar (Top of Page) --}}
-        <div class="no-print sticky top-0 z-40 bg-surface-container-low border-b border-outline-variant px-margin-desktop py-md flex justify-between items-center shadow-sm">
+        <div class="no-print sticky top-0 z-40 bg-surface-container-low border-b border-outline-variant px-4 md:px-margin-desktop py-md flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
             <div>
                 <h1 class="font-headline-sm text-headline-sm text-primary">Preview Surat Order</h1>
                 <p class="font-body-sm text-body-sm text-on-surface-variant">{{ $order->order_number }}</p>
             </div>
-            <div class="flex gap-4 items-center">
+            <div class="flex flex-wrap gap-3 items-center">
                 @if($order->status === 'pending')
-                    <form action="{{ route('admin.orders.approve', $order) }}" method="POST" class="m-0">
+                    <form action="{{ route('admin.orders.approve', $order) }}" method="POST" class="m-0 w-full sm:w-auto">
                         @csrf
-                        <button type="submit" class="px-6 py-2 rounded-DEFAULT bg-success text-white font-label-md text-label-md hover:bg-green-700 transition-colors flex items-center gap-2 shadow-md">
+                        <button type="submit" class="w-full sm:w-auto px-6 py-2 rounded-DEFAULT bg-success text-white font-label-md text-label-md hover:bg-green-700 transition-colors flex items-center justify-center gap-2 shadow-md">
                             <span class="material-symbols-outlined text-[18px]">check_circle</span>
                             Approve & Proses Stok
                         </button>
@@ -49,7 +49,7 @@
                         Status: {{ ucfirst($order->status) }}
                     </span>
                 @endif
-                <button onclick="window.print()" class="px-6 py-2 rounded-DEFAULT bg-accent text-white font-label-md text-label-md hover:bg-yellow-600 transition-colors flex items-center gap-2 shadow-sm">
+                <button onclick="window.print()" class="w-full sm:w-auto px-6 py-2 rounded-DEFAULT bg-accent text-white font-label-md text-label-md hover:bg-yellow-600 transition-colors flex items-center justify-center gap-2 shadow-sm">
                     <span class="material-symbols-outlined text-[18px]">print</span>
                     Cetak Surat Jalan
                 </button>

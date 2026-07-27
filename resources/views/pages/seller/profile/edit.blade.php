@@ -54,7 +54,7 @@
                 <span class="material-symbols-outlined text-accent" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
                 <h3 class="font-headline-sm text-headline-sm text-primary">Foto Profil</h3>
             </div>
-            <div class="flex items-center gap-md">
+            <div class="flex flex-wrap items-center gap-md">
                 <img
                     src="{{ $user->sellerProfile?->photo_path ? Storage::url($user->sellerProfile->photo_path) : 'https://ui-avatars.com/api/?name=' . urlencode($user->name) . '&background=C8892A&color=fff&size=80' }}"
                     alt="{{ $user->name }}"
@@ -74,7 +74,7 @@
         </div>
 
         {{-- Action Buttons --}}
-        <div class="flex justify-end gap-sm">
+        <div class="flex flex-wrap justify-end gap-sm">
             <a href="{{ route('seller.dashboard') }}" class="inline-flex items-center justify-center gap-2 px-6 py-3 border border-outline-variant rounded-lg font-label-md text-label-md text-primary hover:bg-surface-container transition-colors">
                 Batal
             </a>

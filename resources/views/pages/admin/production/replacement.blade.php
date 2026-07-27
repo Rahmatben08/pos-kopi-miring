@@ -1,6 +1,6 @@
 <x-layout.admin title="Kopi Pengganti">
-    <main class="flex-1 md:ml-64 h-screen overflow-y-auto w-full">
-        <div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-lg pb-xl">
+    <main class="w-full">
+        <div class="max-w-[1200px] mx-auto">
             <header class="mb-xl">
                 <h2 class="font-display-lg-mobile md:font-display-lg text-primary tracking-tight">Status Penggantian Kopi</h2>
                 <p class="font-body-md text-on-surface-variant mt-2">Daftar permintaan kopi pengganti ke Tim Produksi.</p>
